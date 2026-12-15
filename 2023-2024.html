@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2023-2024 Season - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
     <style>
         .season-header {
@@ -14,14 +14,6 @@
             text-align: center;
             position: relative;
             overflow: hidden;
-        }
-        .season-logo {
-            max-width: 500px;
-            height: auto;
-            margin: 2rem auto;
-            display: block;
-            position: relative;
-            z-index: 2; /* ensure gif stays above decorative spotlights if overlapping */
         }
         .art-theme {
             position: relative;
@@ -92,7 +84,7 @@
         .content-section h3 { color: #000 !important; }
     </style>
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
 <body class="season-theme season-theme--masterpiece">
     <header>
@@ -136,7 +128,10 @@
         <section class="season-header">
             <div class="container">
                 <h2>2023-2024 Season: <span class="art-theme">MASTERPIECE</span></h2>
-                <img src="./assets/masterpiece.gif" alt="MASTERPIECE Season Animation" class="season-logo">
+                <picture class="season-logo">
+                    <source media="(prefers-reduced-motion: reduce)" srcset="assets/masterpiece-still.webp">
+                    <img src="./assets/masterpiece.gif" alt="MASTERPIECE Season Animation" width="960" height="536">
+                </picture>
                 <p style="font-size: 1.2rem;">Imagine and Innovate New Ways to Create and Communicate Art</p>
             </div>
         </section>

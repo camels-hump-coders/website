@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2024-2025 Season - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
     <style>
         .season-header {
@@ -14,14 +14,6 @@
             text-align: center;
             position: relative;
             overflow: hidden;
-        }
-        .season-logo {
-            max-width: 300px;
-            height: auto;
-            margin: 2rem auto;
-            display: block;
-            position: relative;
-            z-index: 2;
         }
         .ocean-theme {
             animation: wave 3s ease-in-out infinite;
@@ -150,77 +142,9 @@
         .content-section h3 {
             color: #000 !important;
         }
-
-        /* Photo carousel */
-        .season-gallery {
-            margin-top: 1.5rem;
-        }
-        .gallery-window {
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-            background: #fff;
-        }
-        .gallery-track {
-            display: flex;
-            transition: transform 0.6s ease;
-            will-change: transform;
-        }
-        .gallery-slide {
-            min-width: 100%;
-            flex-shrink: 0;
-        }
-        .gallery-slide img {
-            display: block;
-            width: 100%;
-            height: 420px;
-            object-fit: contain;
-            background: #f4f4f4;
-        }
-        .gallery-caption {
-            margin-top: 0.5rem;
-            text-align: center;
-            font-style: italic;
-            color: #333;
-        }
-        .gallery-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            margin-top: 0.75rem;
-        }
-        .gallery-controls button {
-            background: rgb(115, 67, 50);
-            color: white;
-            border: none;
-            padding: 0.55rem 1rem;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-        .gallery-controls button:hover,
-        .gallery-controls button:focus-visible {
-            background: rgba(115, 67, 50, 0.9);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-            transform: translateY(-1px);
-            outline: none;
-        }
-        @media (max-width: 640px) {
-            .gallery-slide img {
-                height: 280px;
-            }
-            .gallery-controls {
-                flex-direction: column;
-            }
-            .gallery-controls button {
-                width: 100%;
-            }
-        }
     </style>
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
 <body class="season-theme season-theme--submerged">
     <header>
@@ -274,7 +198,10 @@
             </div>
             <div class="container">
                 <h2>2024-2025 Season: <span class="ocean-theme">SUBMERGED</span></h2>
-                <img src="./assets/submerged.gif" alt="SUBMERGED Season Animation" class="season-logo">
+                <picture class="season-logo">
+                    <source media="(prefers-reduced-motion: reduce)" srcset="assets/submerged-still.webp">
+                    <img src="./assets/submerged.gif" alt="SUBMERGED Season Animation" width="500" height="500">
+                </picture>
                 <p style="font-size: 1.2rem;">Exploring the Depths of Our Oceans</p>
             </div>
         </section>

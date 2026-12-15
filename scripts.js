@@ -3,22 +3,43 @@ document.addEventListener('DOMContentLoaded', () => {
     const SECRET_PAGE = 'secret-games.html';
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const currentSlug = currentPage.replace(/\.html$/, '');
-    const seasonPages = new Set(['2023-2024', '2024-2025', '2025-2026', '2026-2027']);
+    const seasonPages = new Map([
+        ['2023-2024', 'Masterpiece'],
+        ['2024-2025', 'Submerged'],
+        ['2025-2026', 'Unearthed'],
+        ['2026-2027', 'BioBuzz']
+    ]);
     const isSeasonPage = document.body.classList.contains('season-theme') || seasonPages.has(currentSlug);
 
     if (!isSeasonPage) {
         document.body.classList.add('bio-theme');
     }
 
-    if (currentPage !== '2025-2026.html') {
-        const siteLogo = document.querySelector('.site-logo');
-        if (siteLogo && !document.querySelector('.bio-buzz-header-logo')) {
-            const bioBuzzLogo = document.createElement('img');
-            bioBuzzLogo.className = 'bio-buzz-header-logo';
-            bioBuzzLogo.src = 'canopy_ftc_biobuzz_animated_logo.gif';
-            bioBuzzLogo.alt = 'BioBuzz moving logo';
-            siteLogo.insertAdjacentElement('afterend', bioBuzzLogo);
+    const seasonHeader = document.querySelector('.season-header, .fll-hero');
+    if (seasonHeader) {
+        const seasons = document.createElement('div');
+        seasons.className = 'season-links';
+        seasons.setAttribute('role', 'navigation');
+        seasons.setAttribute('aria-label', 'Browse seasons');
+        for (const [year, theme] of seasonPages) {
+            const link = document.createElement('a');
+            link.href = year + '.html';
+            if (year === currentSlug) link.setAttribute('aria-current', 'page');
+            const date = document.createElement('span');
+            date.textContent = year.slice(0, 4) + '–' + year.slice(-2);
+            link.append(date, theme);
+            seasons.append(link);
         }
+        seasonHeader.after(seasons);
+    }
+
+    const brand = document.querySelector('header .branding');
+    if (brand) {
+        const home = document.createElement('a');
+        home.href = 'index.html';
+        home.setAttribute('aria-label', 'Camels Hump Coders home');
+        brand.before(home);
+        home.append(brand);
     }
 
     const gearButton = document.createElement('button');
@@ -26,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gearButton.className = 'settings-gear';
     gearButton.setAttribute('aria-label', 'Settings');
     gearButton.innerHTML = '&#9881;';
-    document.body.appendChild(gearButton);
+    (document.querySelector('footer .container') || document.body).appendChild(gearButton);
 
     gearButton.addEventListener('click', () => {
         const attempt = window.prompt('Unlock to view');
@@ -40,6 +61,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Only horizontal gestures turn a page. Vertical scrolling and pinch zoom stay native.
+    function onSwipe(surface, change) {
+        let start = null;
+        surface.addEventListener('touchstart', (event) => {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, { passive: true });
+        surface.addEventListener('touchend', (event) => {
+            if (!start) return;
+            const end = event.changedTouches[0];
+            const dx = end.clientX - start.clientX;
+            const dy = end.clientY - start.clientY;
+            start = null;
+            if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) change(dx < 0 ? 1 : -1);
+        }, { passive: true });
+    }
+
+    const snapshots = document.querySelector('.snapshots');
+    if (snapshots) {
+        const next = snapshots.querySelector('button');
+        const rotate = (step) => {
+            const photos = snapshots.querySelectorAll('img');
+            if (step > 0) next.before(photos[0]);
+            else snapshots.prepend(photos[photos.length - 1]);
+            snapshots.querySelectorAll('img').forEach((photo, i) => {
+                photo.setAttribute('aria-hidden', String(i !== 0));
+            });
+        };
+        onSwipe(snapshots, rotate);
+        next.addEventListener('click', () => rotate(1));
+    }
+
     const projectCarousel = document.querySelector('.project-carousel');
     if (projectCarousel) {
         const viewport = projectCarousel.querySelector('.project-carousel__viewport');
@@ -49,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const nextButton = projectCarousel.querySelector('.project-carousel__arrow--next');
         const status = projectCarousel.querySelector('.project-carousel__status');
         let currentSlide = 0;
-        let touchStartX = null;
         let isAnimating = false;
         let animationTimer = null;
 
@@ -161,18 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        projectCarousel.addEventListener('touchstart', (event) => {
-            touchStartX = event.changedTouches[0]?.clientX ?? null;
-        }, { passive: true });
-
-        projectCarousel.addEventListener('touchend', (event) => {
-            if (touchStartX === null) return;
-            const touchEndX = event.changedTouches[0]?.clientX ?? touchStartX;
-            const distance = touchEndX - touchStartX;
-            touchStartX = null;
-            if (Math.abs(distance) < 50) return;
-            showSlide(currentSlide + (distance < 0 ? 1 : -1));
-        }, { passive: true });
+        onSwipe(projectCarousel, (step) => showSlide(currentSlide + step));
 
         const refreshLayout = () => {
             slides.forEach((slide) => slide.classList.add('is-jumping'));
@@ -190,238 +230,179 @@ document.addEventListener('DOMContentLoaded', () => {
         document.fonts?.ready.then(refreshLayout);
     }
 
-    const bodyHasNoSticky = document.body.classList.contains('no-sticky-nav');
-    const nav = document.querySelector('nav');
-
-    if (nav && !bodyHasNoSticky) {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'nav-placeholder';
-
-        let isStuck = false;
-        let navTop = nav.getBoundingClientRect().top + window.scrollY;
-
-        const setPlaceholderHeight = () => {
-            placeholder.style.height = `${nav.offsetHeight}px`;
+    // Keep links to landing pages usable alongside the disclosure buttons.
+    const nav = document.querySelector('header nav');
+    if (nav) {
+        const mobile = window.matchMedia('(max-width: 900px)');
+        const expanded = (button) => button.getAttribute('aria-expanded') === 'true';
+        const setExpanded = (button, open) => button.setAttribute('aria-expanded', String(open));
+        const addToggle = (list, id, label, className) => {
+            list.id = id;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = className;
+            button.setAttribute('aria-label', label);
+            button.setAttribute('aria-controls', id);
+            setExpanded(button, false);
+            list.before(button);
+            return button;
         };
 
-        const updateNavTop = () => {
-            if (isStuck && placeholder.isConnected) {
-                navTop = placeholder.getBoundingClientRect().top + window.scrollY;
-            } else {
-                navTop = nav.getBoundingClientRect().top + window.scrollY;
-            }
-        };
-
-        const stickNav = () => {
-            if (isStuck) return;
-            setPlaceholderHeight();
-            nav.classList.add('nav-stuck');
-            nav.parentNode.insertBefore(placeholder, nav.nextElementSibling);
-            isStuck = true;
-        };
-
-        const unstickNav = () => {
-            if (!isStuck) return;
-            nav.classList.remove('nav-stuck');
-            if (placeholder.parentNode) {
-                placeholder.parentNode.removeChild(placeholder);
-            }
-            isStuck = false;
-            updateNavTop();
-        };
-
-        const handleScroll = () => {
-            if (window.scrollY >= navTop) {
-                stickNav();
-            } else {
-                unstickNav();
-            }
-        };
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        window.addEventListener('resize', () => {
-            setPlaceholderHeight();
-            updateNavTop();
-            handleScroll();
+        const menu = addToggle(nav.querySelector('ul'), 'main-menu', 'Menu', 'main-menu-toggle');
+        const submenus = Array.from(nav.querySelectorAll('.dropdown'), (item, index) => {
+            const link = item.querySelector('a');
+            const toggle = addToggle(item.querySelector('ul'), 'submenu-' + index, link.textContent + ' menu', 'season-menu-toggle');
+            // Each season, including the landing page, is available in the expanded list.
+            link.addEventListener('click', (event) => {
+                if (mobile.matches && item.querySelector('ul a').href === link.href) {
+                    event.preventDefault();
+                    toggle.click();
+                }
+            });
+            let openedOnHover = false;
+            item.addEventListener('pointerenter', (event) => {
+                if (mobile.matches || event.pointerType !== 'mouse' || expanded(toggle)) return;
+                openedOnHover = true;
+                setExpanded(toggle, true);
+            });
+            item.addEventListener('pointerleave', () => {
+                if (openedOnHover) setExpanded(toggle, false);
+                openedOnHover = false;
+            });
+            toggle.addEventListener('click', () => {
+                setExpanded(toggle, openedOnHover || !expanded(toggle));
+                openedOnHover = false;
+            });
+            return toggle;
         });
 
-        updateNavTop();
-        handleScroll();
+        const closeOutside = (target) => {
+            // Collapsing the list on pointerdown would move the link under a finger.
+            if (mobile.matches && nav.contains(target)) return;
+            for (const toggle of [...submenus, menu]) {
+                if (!toggle.parentElement.contains(target)) setExpanded(toggle, false);
+            }
+        };
+        menu.addEventListener('click', () => {
+            submenus.forEach((toggle) => setExpanded(toggle, false));
+            setExpanded(menu, !expanded(menu));
+        });
+        nav.querySelectorAll('a').forEach((link) => {
+            if (link.getAttribute('href') === currentPage && !link.parentElement.classList.contains('dropdown')) {
+                link.setAttribute('aria-current', 'page');
+            }
+        });
+        document.addEventListener('pointerdown', (event) => closeOutside(event.target));
+        document.addEventListener('focusin', (event) => closeOutside(event.target));
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            const active = [...submenus, menu].find(expanded);
+            if (active) {
+                setExpanded(active, false);
+                active.focus();
+            }
+        });
+        mobile.addEventListener('change', () => closeOutside(null));
+        window.addEventListener('pageshow', () => closeOutside(null));
+        window.addEventListener('pagehide', () => closeOutside(null));
     }
 
-    // Simple gallery carousel (used on 2024-2025 page)
-    const gallery = document.querySelector('.season-gallery');
-    if (gallery) {
-        const track = gallery.querySelector('.gallery-track');
-        const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
-        const caption = gallery.querySelector('.gallery-caption');
-        const prevBtn = gallery.querySelector('.gallery-prev');
-        const nextBtn = gallery.querySelector('.gallery-next');
+    // Animate on entry once. Content stays visible without JavaScript or motion.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+        const entrances = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('entered');
+                entrances.unobserve(entry.target);
+            }
+        });
+        document.querySelectorAll(
+            '.home-block, .season-feature, .content-section > .container, .donate-layout > section, .photo-sheet, .resource-card'
+        ).forEach((element) => entrances.observe(element));
+    }
+
+    // Home and season galleries share touch, keyboard and playback controls.
+    document.querySelectorAll('.moments-gallery, .season-gallery').forEach((gallery) => {
+        const slides = Array.from(gallery.querySelectorAll('.moments-slide, .gallery-slide'));
+        const caption = gallery.querySelector('.moments-caption, .gallery-caption');
+        const thumbs = gallery.querySelector('.moments-thumbs');
+        const count = gallery.querySelector('.moments-count');
+        const previous = gallery.querySelector('.moments-control--previous, .gallery-prev');
+        const next = gallery.querySelector('.moments-control--next, .gallery-next');
+        if (!slides.length) return;
+
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.className = 'gallery-play';
+        next.after(play);
         let current = 0;
-        let timer = null;
+        let playing = !reducedMotion.matches;
+        let visible = true;
+        let timer;
 
-        if (slides.length && track) {
-            if (slides.length === 1) {
-                track.style.transform = 'translateX(0)';
-                if (caption) {
-                    caption.textContent = slides[0].dataset.caption || '';
-                }
-                return;
+        const show = (index) => {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                slide.setAttribute('aria-hidden', String(current !== i));
+                thumbs?.children[i].setAttribute('aria-current', String(current === i));
+            });
+            if (count) count.textContent = (current + 1) + ' / ' + slides.length;
+            caption.textContent = slides[current].dataset.caption;
+        };
+
+        const updatePlayback = () => {
+            clearInterval(timer);
+            play.textContent = playing ? '❚❚' : '▶';
+            play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+            caption.setAttribute('aria-live', playing ? 'off' : 'polite');
+            if (playing && visible && !document.hidden) {
+                timer = setInterval(() => show(current + 1), thumbs ? 5000 : 8000);
             }
+        };
 
-            const firstClone = slides[0].cloneNode(true);
-            const lastClone = slides[slides.length - 1].cloneNode(true);
-            track.appendChild(firstClone);
-            track.insertBefore(lastClone, track.firstChild);
+        const choose = (index) => {
+            playing = false;
+            updatePlayback();
+            show(index);
+        };
 
-            const total = slides.length;
-            current = 1; // start at the first real slide
-
-            const setCaption = (idx) => {
-                if (!caption) return;
-                const realIndex = (idx - 1 + total) % total;
-                caption.textContent = slides[realIndex].dataset.caption || '';
-            };
-
-            const goTo = (idx, smooth = true) => {
-                current = idx;
-                track.style.transition = smooth ? 'transform 0.6s ease' : 'none';
-                track.style.transform = `translateX(-${current * 100}%)`;
-                setCaption(current);
-            };
-
-            const nextSlide = () => goTo(current + 1, true);
-
-            const startTimer = () => {
-                if (timer) clearInterval(timer);
-                timer = setInterval(nextSlide, 8000);
-            };
-
-            const stopTimer = () => {
-                if (timer) {
-                    clearInterval(timer);
-                    timer = null;
-                }
-            };
-
-            track.addEventListener('transitionend', () => {
-                if (current === 0) {
-                    goTo(total, false);
-                } else if (current === total + 1) {
-                    goTo(1, false);
-                }
+        if (thumbs) {
+            slides.forEach((slide, i) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.setAttribute('aria-label', 'Show photo ' + (i + 1) + ': ' + slide.dataset.caption);
+                const image = slide.querySelector('img').cloneNode();
+                image.alt = '';
+                button.append(image);
+                button.addEventListener('click', () => choose(i));
+                thumbs.append(button);
             });
-
-            gallery.addEventListener('mouseenter', stopTimer);
-            gallery.addEventListener('mouseleave', startTimer);
-
-            prevBtn?.addEventListener('click', () => {
-                stopTimer();
-                goTo(current - 1, true);
-                startTimer();
-            });
-
-            nextBtn?.addEventListener('click', () => {
-                stopTimer();
-                nextSlide();
-                startTimer();
-            });
-
-            document.addEventListener('visibilitychange', () => {
-                if (document.hidden) {
-                    stopTimer();
-                } else {
-                    startTimer();
-                }
-            });
-
-            // Initialize position and caption, then start autoplay
-            goTo(current, false);
-            startTimer();
         }
-    }
-
-    // Home page Great Moments gallery
-    document.querySelectorAll('.moments-gallery').forEach((momentsGallery) => {
-        const track = momentsGallery.querySelector('.moments-track');
-        const slides = Array.from(momentsGallery.querySelectorAll('.moments-slide'));
-        const caption = momentsGallery.querySelector('.moments-caption');
-        const previousButton = momentsGallery.querySelector('.moments-control--previous');
-        const nextButton = momentsGallery.querySelector('.moments-control--next');
-
-        if (!track || !slides.length || !previousButton || !nextButton) return;
-
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const firstClone = slides[0].cloneNode(true);
-        const lastClone = slides[slides.length - 1].cloneNode(true);
-        let current = 1;
-        let timer = null;
-
-        firstClone.setAttribute('aria-hidden', 'true');
-        lastClone.setAttribute('aria-hidden', 'true');
-        track.appendChild(firstClone);
-        track.insertBefore(lastClone, track.firstChild);
-
-        const setCaption = (index) => {
-            if (!caption) return;
-            const realIndex = (index - 1 + slides.length) % slides.length;
-            caption.textContent = slides[realIndex].dataset.caption || '';
-        };
-
-        const goTo = (index, smooth = true) => {
-            current = index;
-            track.style.transition = smooth && !reduceMotion.matches ? 'transform 0.6s ease' : 'none';
-            track.style.transform = `translateX(-${current * 100}%)`;
-            setCaption(current);
-        };
-
-        const stopTimer = () => {
-            if (timer) {
-                window.clearInterval(timer);
-                timer = null;
-            }
-        };
-
-        const startTimer = () => {
-            stopTimer();
-            if (!reduceMotion.matches) {
-                timer = window.setInterval(() => goTo(current + 1), 5000);
-            }
-        };
-
-        track.addEventListener('transitionend', () => {
-            if (current === 0) {
-                goTo(slides.length, false);
-            } else if (current === slides.length + 1) {
-                goTo(1, false);
-            }
+        previous.addEventListener('click', () => choose(current - 1));
+        next.addEventListener('click', () => choose(current + 1));
+        onSwipe(gallery.querySelector('.moments-window, .gallery-window'), (step) => choose(current + step));
+        play.addEventListener('click', () => {
+            playing = !playing;
+            updatePlayback();
         });
-
-        previousButton.addEventListener('click', () => {
-            stopTimer();
-            goTo(current - 1);
-            startTimer();
+        gallery.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') choose(current - 1);
+            if (event.key === 'ArrowRight') choose(current + 1);
         });
-
-        nextButton.addEventListener('click', () => {
-            stopTimer();
-            goTo(current + 1);
-            startTimer();
+        reducedMotion.addEventListener('change', () => {
+            playing = !reducedMotion.matches;
+            updatePlayback();
         });
-
-        momentsGallery.addEventListener('mouseenter', stopTimer);
-        momentsGallery.addEventListener('mouseleave', startTimer);
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                stopTimer();
-            } else {
-                startTimer();
-            }
-        });
-
-        goTo(current, false);
-        startTimer();
+        document.addEventListener('visibilitychange', updatePlayback);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                updatePlayback();
+            }).observe(gallery);
+        }
+        show(0);
+        updatePlayback();
     });
 
     // UNEARTHED title mining sequence (2025-2026 page)
@@ -469,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const resetLetters = () => {
                 letters.forEach((letter) => {
-                    letter.classList.remove('is-mining', 'is-gone');
+                    letter.classList.remove('is-mining');
                 });
             };
 
@@ -499,7 +480,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 swingPickaxe();
                 letter.classList.add('is-mining');
                 miningTimer = window.setTimeout(() => {
-                    letter.classList.add('is-gone');
                     letter.classList.remove('is-mining');
                     index += 1;
                     if (index >= letters.length) {

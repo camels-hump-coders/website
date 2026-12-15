@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
     <style>
         /* Page-specific header color override */
@@ -13,9 +13,9 @@
         .content-section h3 { color: #000 !important; }
     </style>
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
-<body>
+<body class="bio-theme about-page">
     <header>
         <div class="header-container">
             <div class="branding">
@@ -54,10 +54,18 @@
     </header>
 
     <main>
-        <section class="hero">
+        <section class="hero illustrated-hero">
             <div class="hero-content">
-                <h2>About Our Team</h2>
-                <p>Middle School Robotics Team from Huntington, Vermont</p>
+                <div>
+                    <h2>About Our Team</h2>
+                    <p>Middle School Robotics Team from Huntington, Vermont</p>
+                </div>
+                <div class="snapshots" role="group" aria-label="Team photos" aria-live="polite">
+                    <img src="assets/2025-2026-gallery/IMG_8785.jpg" alt="Team members and supporters taking a group selfie in Houston" width="640" height="480">
+                    <img src="assets/home-gallery/IMG_5453.jpg" alt="The team with awards at a qualifying event in Vermont" width="640" height="480" aria-hidden="true">
+                    <img src="assets/2025-2026-gallery/IMG_9063.jpg" alt="A robot match at the FIRST World Festival" width="640" height="480" aria-hidden="true">
+                    <button type="button" aria-label="Show next team photo">→</button>
+                </div>
             </div>
         </section>
 

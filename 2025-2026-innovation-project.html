@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Innovation Project — UNEARTHED | Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
     <meta name="description" content="Camels Hump Coders 2025-2026 UNEARTHED Innovation Project teaser video.">
     <style>
@@ -149,20 +149,29 @@
         }
         @media (max-width: 640px) {
             .project-carousel {
-                --slide-gap: 10px;
-                --slide-size: 65%;
-                --preview-angle: -11deg;
-                --preview-drop: 8px;
-                padding: 0;
+                --slide-size: 100%;
+                --slide-gap: 0px;
+                padding-bottom: 3rem;
             }
-            .project-carousel__viewport { padding-top: 8px; }
+            .project-carousel__viewport { padding: 8px 0; }
             .project-carousel__arrow {
-                width: 30px;
-                height: 36px;
-                font-size: 1.1rem;
+                top: auto;
+                bottom: 0;
+                width: 46px;
+                height: 46px;
+                transform: none;
+                border-radius: 50%;
             }
-            .project-carousel__arrow--previous { left: 4px; }
-            .project-carousel__arrow--next { right: 4px; }
+            .project-carousel__arrow--previous { left: 0; }
+            .project-carousel__arrow--next { right: 0; }
+            .project-carousel__status {
+                clip: auto;
+                width: auto;
+                height: auto;
+                inset: auto 50px 10px;
+                text-align: center;
+            }
+            .project-carousel__select { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
             .project-carousel__slide,
@@ -170,7 +179,7 @@
         }
     </style>
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
 <body>
     <header>

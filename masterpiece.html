@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MASTERPIECE: Museum Detective - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
@@ -273,10 +273,12 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.9);
+            background: #10100f;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: safe center;
+            overflow-y: auto;
+            padding: 1rem;
             align-items: center;
             color: white;
             text-align: center;
@@ -351,7 +353,7 @@
         }
     </style>
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
 <body class="no-sticky-nav">
     <header>
@@ -4988,6 +4990,7 @@
 
         // Handle window resize
         window.addEventListener('resize', () => {
+            if (!camera || !renderer) return;
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);

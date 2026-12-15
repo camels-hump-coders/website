@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2025-2026 Season - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Bungee&display=swap" rel="stylesheet">
     <style>
         :root { --mine-slot-duration: 1.1s; }
@@ -15,14 +15,6 @@
             text-align: center;
             position: relative;
             overflow: hidden;
-        }
-        .season-logo {
-            max-width: 320px;
-            height: auto;
-            margin: 2rem auto;
-            display: block;
-            position: relative;
-            z-index: 2;
         }
         .earth-theme {
             display: inline-flex;
@@ -65,14 +57,12 @@
             animation: chip-away var(--mine-slot-duration) linear forwards,
                        dShake var(--mine-slot-duration) ease-in-out;
         }
-        .mined-letter.is-gone .mined-letter__glyph {
-            opacity: 0;
-            clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-        }
         .mining-pickaxe {
             position: absolute;
-            width: 2.6em;
-            height: 2.6em;
+            top: 0;
+            left: 0;
+            width: 1.35em;
+            height: 1.35em;
             pointer-events: none;
             transform-origin: center;
             z-index: 3;
@@ -109,12 +99,8 @@
             100% { transform: rotate(0deg); }
         }
         @keyframes chip-away {
-            0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
-            22% { clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 72%, 76% 100%, 0 100%); }
-            44% { clip-path: polygon(0 0, 100% 0, 100% 60%, 70% 54%, 62% 100%, 0 100%); }
-            66% { clip-path: polygon(0 0, 100% 0, 100% 40%, 62% 32%, 52% 100%, 0 100%); }
-            84% { clip-path: polygon(0 0, 100% 0, 100% 22%, 54% 14%, 40% 100%, 0 100%); }
-            100% { clip-path: polygon(0 0, 16% 0, 6% 100%, 0 100%); opacity: 0; }
+            0%, 28%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 82% 100%, 76% 100%, 0 100%); }
+            42%, 58% { clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 72%, 76% 100%, 0 100%); color: #ffda89; }
         }
         .mined-letter .chip {
             position: absolute;
@@ -141,13 +127,12 @@
         }
         @media (max-width: 480px) {
             .earth-theme { gap: 0.08em; }
-            .mining-pickaxe { width: 2.2em; height: 2.2em; }
             .mined-letter .chip { right: -4px; }
         }
     </style>
     <meta name="description" content="Camels Hump Coders 2025-2026 FIRST LEGO League season: UNEARTHED — highlights, project, robot design, and results." />
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
 <body>
     <header>
@@ -185,7 +170,7 @@
         <section class="season-header">
             <div class="grain"></div>
             <div class="container">
-                <h2>2025-2026 Season: <span class="earth-theme">
+                <h2 aria-label="2025-2026 Season: Unearthed">2025-2026 Season: <span class="earth-theme">
                     <span class="mined-letter mined-letter--1">
                         <span class="mined-letter__glyph">U</span>
                         <span class="chip chip1"></span>
@@ -254,7 +239,10 @@
                         </svg>
                     </span>
                 </span></h2>
-                <img src="./assets/unearthed.gif" alt="UNEARTHED Season Animation" class="season-logo">
+                <picture class="season-logo">
+                    <source media="(prefers-reduced-motion: reduce)" srcset="assets/unearthed-still.webp">
+                    <img src="./assets/unearthed.gif" alt="UNEARTHED Season Animation" width="800" height="800">
+                </picture>
                 <p style="font-size: 1.2rem;">Digging into the past to inspire our future</p>
             </div>
         </section>

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026-2027 Season - Camels Hump Coders</title>
     <meta name="description" content="Camels Hump Coders 2026-2027 BioBuzz FIRST Tech Chalange season page.">
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Bungee&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
     <style>
         .season-header {
             background: linear-gradient(135deg, #f7ec9d 0%, #fff8cf 54%, #f4d45e 100%);
@@ -605,13 +605,12 @@
             to { scale: 1 1; opacity: 0.92; }
         }
 
-        .season-logo {
-            max-width: 420px;
-            width: min(72vw, 420px);
-            height: auto;
-            margin: 2rem auto;
+        .season-header picture {
             display: block;
-            filter: drop-shadow(0 14px 24px rgba(0,0,0,0.15));
+            width: min(72vw, 360px);
+            aspect-ratio: 1.4;
+            margin: 1.6rem auto;
+            overflow: hidden;
         }
 
         .ftc-focus-grid {
@@ -637,8 +636,8 @@
                 padding: 2.25rem 0 6.5rem;
             }
 
-            .season-logo {
-                width: min(86vw, 340px);
+            .season-header .container > p {
+                max-width: 22ch;
             }
 
             .hex-cell {
@@ -796,7 +795,10 @@
             </div>
             <div class="container">
                 <h2>2026-2027 Season: <span class="ftc-theme">BioBuzz</span></h2>
-                <img src="canopy_ftc_biobuzz_animated_logo.gif" alt="BioBuzz moving logo" class="season-logo">
+                <picture class="biobuzz-mark">
+                    <source media="(prefers-reduced-motion: reduce)" srcset="assets/biobuzz-still.webp">
+                    <img src="assets/biobuzz-mark.webp" width="440" height="440" alt="BioBuzz moving logo">
+                </picture>
                 <p style="font-size: 1.2rem;">A new chapter in FIRST&reg; Tech Chalange</p>
             </div>
         </section>

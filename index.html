@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Camels Hump Coders - FTC Robotics Team</title>
-    <link rel="stylesheet" href="styles.css?v=2020274b0db4">
-    <link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Bungee&family=Rampart+One&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=21986052f540">
+    <link rel="stylesheet" href="home.css?v=5f95c0e29bc4">
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
-    <script src="scripts.js" defer></script>
+    <script src="scripts.js?v=040e7a68858a" defer></script>
 </head>
-<body>
+<body class="home bio-theme">
     <header>
         <div class="header-container">
             <div class="branding">
@@ -48,30 +49,73 @@
     </header>
 
     <main>
-        <section class="hero" style="background: rgb(115, 67, 50); color: white;">
-            <div class="hero-content">
-                <h2 style="color: white;">Welcome to Camels Hump Coders!</h2>
-                <p class="season-tag" style="color: #f9f9f9;">2026-2027 Season: "BioBuzz!"</p>
-                <img class="hero-season-video" src="canopy_ftc_biobuzz_animated_logo.gif" alt="BioBuzz season animation">
-                <p style="color: white;">We are a middle and high school robotics team from Huntington, Vermont, participating in FIRST® Tech Challenge (FTC).</p>
+        <section class="welcome" aria-labelledby="welcome-title">
+            <div class="welcome-art">
+                <div class="landscape">
+                    <img src="assets/camels-hump.webp" width="1983" height="793"
+                         alt="The team’s robot waving in front of Camel’s Hump" fetchpriority="high">
+                </div>
+            </div>
+            <div class="welcome-copy">
+                <h2 id="welcome-title">
+                    <span class="eyebrow">Welcome to</span>
+                    Camels Hump<br>
+                    <span class="coders">Coders!<svg viewBox="0 0 60 58" aria-hidden="true">
+                        <path d="M5 29 19 4M15 39l34-21M19 51l28 1"/>
+                    </svg></span>
+                </h2>
+                <p>We are a middle and high school robotics team from Huntington, Vermont, participating in <strong>FIRST® Tech Challenge (FTC).</strong></p>
+                <div class="welcome-actions">
+                    <a class="action" href="#team">Meet the Team
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+                    </a>
+                    <a class="action action-outline" href="2026-2027.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3-5 3v6l5 3 5-3V6Zm10 0-5 3v6l5 3 5-3V6ZM7 15v5l5 3 5-3v-5"/></svg>
+                        BioBuzz! Season
+                    </a>
+                </div>
             </div>
         </section>
 
-        <section class="content-section">
-            <div class="container">
-                <h2 style="color: black;">Our Team</h2>
-                <p class="team-intro"><span class="hello-word">Hello!</span> We're the Camels Hump Coders Team 36682, a group of middle and high school students from Huntington, Vermont. We all love to build, create, and invent. Our team competes in FTC, FIRST® Tech Challenge, an international program where students develop skills in design, engineering, programming, communication, and community outreach. Each year, teams receive a new challenge and build and code a robot to compete.
-One of our teammates had experience with the younger league (FIRST® LEGO® League or FLL) and wanted to form his own team. He asked his group of friends if they were interested and they agreed. We officially formed the team in 2023 and since then we have made some amazing accomplishments in FLL. However we are now moving on to FTC and are excited to see what we can accomplish in the future!
-</p>
-                  </div>
+        <section class="home-block" id="team">
+            <div class="team-snapshot">
+                <img src="assets/2025-2026-gallery/IMG_7597.jpg" width="2048" height="1536"
+                     alt="The team celebrating the Champions Award in Vermont" decoding="async">
+            </div>
+            <div class="team-story">
+                <h2>Our Team</h2>
+                <p><strong>Hello!</strong> We're the Camels Hump Coders Team 36682, a group of middle and high school students from Huntington, Vermont. We all love to build, create, and invent.</p>
+                <p>Our team competes in FTC, FIRST® Tech Challenge, an international program where students develop skills in design, engineering, programming, communication, and community outreach. Each year, teams receive a new challenge and build and code a robot to compete.</p>
+                <p>One of our teammates had experience with the younger league (FIRST® LEGO® League or FLL) and wanted to form his own team. He asked his group of friends if they were interested and they agreed. We officially formed the team in 2023 and since then we have made some amazing accomplishments in FLL. However we are now moving on to FTC and are excited to see what we can accomplish in the future!</p>
+                <a class="text-link" href="about.html">More about us <span aria-hidden="true">→</span></a>
+            </div>
         </section>
 
-        <section class="content-section highlight moments-section">
-            <div class="container">
-                <h2 style="color: black;">Great Moments</h2>
-                <div class="moments-gallery" aria-label="Great Moments photo gallery">
-                    <div class="moments-window">
-                        <div class="moments-track">
+        <section class="season-feature" aria-label="Current season">
+            <picture class="biobuzz-mark">
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/biobuzz-still.webp">
+                <img src="assets/biobuzz-mark.webp" alt="BioBuzz season animation" width="440" height="440" loading="lazy">
+            </picture>
+            <h2><span class="eyebrow">2026-2027 Season<span class="sr-only">:</span></span> BioBuzz!</h2>
+            <svg class="flight" viewBox="0 0 300 110" aria-hidden="true">
+                <path class="trail" d="M0 84C46 50 61 110 117 67S95 5 100 44C105 91 173 91 239 43"/>
+                <g class="pollinator" transform="translate(259 32) rotate(-30)" stroke="currentColor" stroke-width="3">
+                    <path fill="#fff8cf" d="M-2-8C-44-34-4-47-2-8C3-46 36-33-2-8Z"/>
+                    <ellipse rx="18" ry="12" fill="#ffdb49"/>
+                    <path d="M-8-10v20M2-11v22" stroke-width="6"/>
+                    <circle cx="14" r="9" fill="currentColor"/>
+                    <circle cx="17" cy="-2" r="1.7" stroke="none" fill="white"/>
+                </g>
+            </svg>
+            <a class="action" href="2026-2027.html">Explore the Season
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+        </section>
+
+        <section class="home-block moments-section" aria-labelledby="moments-title">
+            <div class="moments-gallery" aria-label="Great Moments photo gallery">
+                <div class="moments-window">
+                    <div class="moments-track">
                         <div class="moments-slide" data-caption="Testing our robot on a practice field at the FIRST World Festival.">
                             <img src="assets/home-gallery/20260430_151640.jpg" alt="Team members in cow-pattern hats at a World Festival robot table" loading="lazy" decoding="async">
                         </div>
@@ -96,21 +140,24 @@ One of our teammates had experience with the younger league (FIRST® LEGO® Leag
                         <div class="moments-slide" data-caption="Our team at the closing ceremony of the FIRST World Championship.">
                             <img src="assets/home-gallery/IMG_8688.jpg" alt="Crowd gathered in the World Festival arena" loading="lazy" decoding="async">
                         </div>
-                        </div>
                     </div>
-                    <div class="moments-controls" aria-label="Great Moments gallery controls">
-                        <button class="moments-control moments-control--previous" type="button" aria-label="Show previous photo">&larr; Prev</button>
-                        <button class="moments-control moments-control--next" type="button" aria-label="Show next photo">Next &rarr;</button>
-                    </div>
+                </div>
+                <div class="moments-info">
+                    <h2 id="moments-title">Great Moments</h2>
                     <p class="moments-caption" aria-label="Caption for current photo" aria-live="polite"></p>
+                    <div class="moments-controls" aria-label="Great Moments gallery controls">
+                        <button class="moments-control--previous" type="button" aria-label="Show previous photo">←</button>
+                        <span class="moments-count"></span>
+                        <button class="moments-control--next" type="button" aria-label="Show next photo">→</button>
+                    </div>
+                    <div class="moments-thumbs" aria-label="Choose a photo"></div>
                 </div>
             </div>
         </section>
 
-        <section class="content-section highlight">
-            <div class="container">
-                <h2 style="color: black;">What is <a href="https://www.firstinspires.org/programs/ftc/" target="_blank" rel="noopener noreferrer external" style="color: inherit;">FIRST® Tech Challenge</a>?</h2>
-
+        <section class="home-block challenge">
+            <div>
+                <h2>What is <a href="https://www.firstinspires.org/programs/ftc/" target="_blank" rel="noopener noreferrer external">FIRST® Tech Challenge</a>?</h2>
                 <p>FIRST® Tech Challenge, or FTC, is a robotics program for students ages 12–18. Guided by coaches and mentors, teams design, build, program, and operate a competition robot for a new challenge released each September.</p>
                 <p>At events, teams compete in fast-paced matches. Robots complete game tasks both autonomously and manually, so success depends on mechanical design, programming, strategy, testing, communication, and teamwork. Each year teams build a new robot of a reusable kit.</p>
                 <ul>
@@ -120,19 +167,19 @@ One of our teammates had experience with the younger league (FIRST® LEGO® Leag
                     <li>Documenting and presenting the team's engineering decisions to judges</li>
                     <li>Building connections through outreach, fundraising, and team communication</li>
                 </ul>
-                <figure class="video">
-                    <div class="video-embed">
-                        <iframe
-                            src="https://www.youtube.com/embed/y5NPp_5KHuk"
-                            title="Camels Hump Coders home page video"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen
-                        ></iframe>
-                    </div>
-                    <figcaption class="video-caption">Published 2021 - First Tech Challenge</figcaption>
-                </figure>
             </div>
+            <figure class="video">
+                <div class="video-embed">
+                    <iframe
+                        src="https://www.youtube.com/embed/y5NPp_5KHuk"
+                        title="Camels Hump Coders home page video"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+                <figcaption class="video-caption">Published 2021 - First Tech Challenge</figcaption>
+            </figure>
         </section>
 
     </main>
