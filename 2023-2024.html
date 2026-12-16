@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2023-2024 Season - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=21986052f540">
+    <style>@media (min-width: 901px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="styles.css?v=1d094e842df8">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&display=swap" rel="stylesheet">
     <style>
         .season-header {
@@ -84,9 +85,11 @@
         .content-section h3 { color: #000 !important; }
     </style>
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
+    <link rel="stylesheet" href="motion.css?v=cbb1a44cf184">
     <script src="scripts.js?v=040e7a68858a" defer></script>
+    <script src="motion.js?v=e2699919c3d1" defer></script>
 </head>
-<body class="season-theme season-theme--masterpiece">
+<body class="season-page season-theme season-theme--masterpiece">
     <header>
         <div class="header-container">
             <div class="branding">
@@ -119,6 +122,7 @@
                     </ul>
                 </li>
                 <li><a href="coders.html">Coders</a></li>
+                <li><a href="follow-us.html">Follow Us</a></li>
                 <li><a href="donate.html">Donate</a></li>
             </ul>
         </nav>
@@ -136,10 +140,66 @@
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section season-story">
             <div class="container">
-                <h2>Season Theme: MASTERPIECE</h2>
-                <p>The 2023-2024 FIRST® LEGO® League season challenged teams to explore the world of art and innovation. Teams were tasked with imagining and innovating new ways to create and communicate art across the globe, bridging cultures and communities through creative expression.</p>
+                <div class="story-copy">
+                    <h2><span>Season Theme:</span> MASTERPIECE</h2>
+                    <p>The 2023-2024 FIRST® LEGO® League season challenged teams to explore the world of art and innovation. Teams were tasked with imagining and innovating new ways to create and communicate art across the globe, bridging cultures and communities through creative expression.</p>
+                </div>
+                <div class="season-print">
+                    <svg viewBox="0 0 480 310" role="img" aria-label="A shuttle carries pink yarn across a wooden loom to weave a colorful geometric pattern." xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+                        <defs>
+                            <pattern id="warp" width="14" height="20" patternUnits="userSpaceOnUse">
+                                <rect width="4" height="20" fill="#fff4dd" x="5"/>
+                            </pattern>
+                            <pattern id="weave" width="56" height="56" patternUnits="userSpaceOnUse" x="102" y="177">
+                                <rect width="56" height="56" fill="#ffb735"/>
+                                <path d="M0 28 28 0l28 28-28 28Z" fill="#ca3a69"/>
+                                <path d="M11 28 28 11l17 17-17 17Z" fill="#fff1ca"/>
+                                <path d="M20 28l8-8 8 8-8 8Z" fill="#354282"/>
+                                <path d="M0 10l10-10H0zm56 0L46 0h10zM0 46l10 10H0zm56 0L46 56h10z" fill="#464699"/>
+                            </pattern>
+                            <path id="star" d="M0-22q3 19 19 22Q3 3 0 22-3 3-19 0-3-3 0-22Z"/>
+                        </defs>
+                        <path fill="#d9c5ff" d="M0 0h480v310H0z"/>
+                        <path fill="#be98ed" d="M0 0h126q30 84 112 60Q452 0 480 121v189H0z"/>
+                        <path fill="#9164bf" d="M0 230q95-57 186-12t190-5q67-31 104-16v113H0z"/>
+                        <ellipse cx="227" cy="280" rx="191" ry="10" fill="#673893"/>
+                        <g fill="#fff5d6">
+                            <use href="#star" x="40" y="101"/><use href="#star" x="405" y="72"/>
+                            <use href="#star" transform="translate(441 94) scale(.52)"/>
+                            <use href="#star" transform="translate(37 212) scale(.7)"/>
+                        </g>
+                        <g stroke="#3a2245" stroke-width="4" fill="#c87943">
+                            <rect x="76" y="31" width="27" height="249" rx="6"/>
+                            <rect x="324" y="31" width="27" height="249" rx="6"/>
+                            <rect x="63" y="38" width="301" height="28" rx="8" fill="#edaa61"/>
+                            <rect x="63" y="240" width="301" height="28" rx="8" fill="#edaa61"/>
+                            <path d="M80 49h266M83 250h261" stroke="#ffd294" stroke-width="5"/>
+                            <g fill="#65304a" stroke="none">
+                                <circle cx="88" cy="52" r="5"/><circle cx="339" cy="52" r="5"/>
+                                <circle cx="88" cy="254" r="5"/><circle cx="339" cy="254" r="5"/>
+                            </g>
+                        </g>
+                        <path d="M102 31h224v244H102z" fill="url(#warp)"/>
+                        <path d="M102 145h224v104H102z" fill="#464699"/>
+                        <path d="M102 177h224v56H102z" fill="url(#weave)"/>
+                        <path d="M102 161h224v8H102zM102 238h224v6H102z" fill="#70d7d1"/>
+                        <path class="weft" d="M104 147h220" fill="none" stroke-width="14" stroke="#d62667"/>
+                        <path d="M102 141h224v104H102z" fill="url(#warp)" opacity=".16"/>
+                        <g class="shuttle" stroke="#3a2245" stroke-width="4">
+                            <path d="M164 113q49-41 102 0-49 41-102 0z" fill="#fff4d1"/>
+                            <rect x="191" y="101" width="47" height="24" rx="10" fill="#da286e"/>
+                            <path d="M203 107v12m11-12v12m12-12v12" stroke="#fc81a9" stroke-width="3"/>
+                        </g>
+                        <path class="yarn" d="M238 117C328 110 428 77 391 208" stroke="#be1b61" stroke-width="6" fill="none"/>
+                        <g stroke="#421f49" stroke-width="4">
+                            <circle cx="371" cy="230" r="50" fill="#e7568e"/>
+                            <path d="M343 190q-20 47 47 84m-31-92q-26 47 46 81m-28-82q-29 36 38 69m-22-64q-22 27 26 50M322 234q21 36 50 46" fill="none" stroke="#9e215d"/>
+                            <path d="M330 201q44 47 67-12l14 12q-23 68-89 23z" fill="#ff92b7"/>
+                        </g>
+                    </svg>
+                </div>
             </div>
         </section>
 
@@ -193,11 +253,13 @@
             </div>
         </section>
 
-        <section class="content-section highlight">
+        <section class="content-section robot-route highlight">
             <div class="container">
-                <h2>Robot Design & Missions</h2>
-                <p>In our first season, we designed and programmed a robot to complete art-themed missions including:</p>
-                <ul>
+                <div class="mission-intro">
+                    <h2>Robot Design & Missions</h2>
+                    <p>In our first season, we designed and programmed a robot to complete art-themed missions including:</p>
+                </div>
+                <ul class="mission-list">
                     <li>Delivering art supplies to different zones</li>
                     <li>Creating collaborative art pieces</li>
                     <li>Setting up museum exhibits</li>
@@ -228,27 +290,36 @@
             </div>
         </section>
 
-        <section class="content-section highlight">
+        <section class="content-section season-breakdown highlight">
             <div class="container">
-                <h2>Competition Achievements</h2>
-                <p><strong>Competing at the Vermont State North Qualifier was our teams first major step. We:</strong></p>
-                <ul>
-                    <li>Competed against teams from across the northern part of Vermont</li>
-                    <li>Had our first time in full competition</li>
-                    <li>Displayed our first version of our innovation project</li>
-                    <li>Achieved the innovation Project award for best innovation project</li>
-                    <li>Progressed to the state level</li>
-                </ul>
-                <p><strong>Competing at the Vermont State Competition - North at Norwich University was an incredible experience for our team. We:</strong></p>
-                <ul>
-                    <li>Competed against teams from across Vermont</li>
-                    <li>Presented our innovation project to judges</li>
-                    <li>Completed robot game missions on the game table</li>
-                    <li>Made connections with other teams and mentors</li>
-                    <li>Gained valuable experience that set us up for future success</li>
-                    <li>Achieved The Robot Design Award</li>
-                </ul>
-                
+                <div class="breakdown-title">
+                    <h2>Competition Achievements</h2>
+                </div>
+                <div class="breakdown-list">
+                    <details open>
+                        <summary>Vermont State North Qualifier</summary>
+                        <p><strong>Competing at the Vermont State North Qualifier was our teams first major step. We:</strong></p>
+                        <ul>
+                            <li>Competed against teams from across the northern part of Vermont</li>
+                            <li>Had our first time in full competition</li>
+                            <li>Displayed our first version of our innovation project</li>
+                            <li>Achieved the innovation Project award for best innovation project</li>
+                            <li>Progressed to the state level</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Vermont State Competition</summary>
+                        <p><strong>Competing at the Vermont State Competition - North at Norwich University was an incredible experience for our team. We:</strong></p>
+                        <ul>
+                            <li>Competed against teams from across Vermont</li>
+                            <li>Presented our innovation project to judges</li>
+                            <li>Completed robot game missions on the game table</li>
+                            <li>Made connections with other teams and mentors</li>
+                            <li>Gained valuable experience that set us up for future success</li>
+                            <li>Achieved The Robot Design Award</li>
+                        </ul>
+                    </details>
+                </div>
                 <div class="media-links" style="margin-top: 2rem;">
                     <a href="https://www.norwich.edu/news/4954-norwich-hosts-vermont-north-qualifier-first-lego-league" class="media-link" target="_blank">Norwich University Coverage</a>
                     <a href="https://docs.google.com/document/d/1aYXbwT7L2_u8H-cSxVzmKN6C0h-7YzBHUJIyJI6WLOM/edit" class="media-link" target="_blank">State Qualifier Details</a>
@@ -256,19 +327,17 @@
             </div>
         </section>
 
-        <section class="content-section highlight">
+        <section class="content-section video-feature highlight">
             <div class="container">
-                <h2 id="season-videos">Season Videos</h2>
-                <p>Highlights from our inaugural 2023-2024 MASTERPIECE season:</p>
-                
-                <div class="video-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
-                    <!-- Video content will be added here -->
-                    <a href="masterpiece-competition-videos.html" class="tile-button" role="button" aria-label="Open MASTERPIECE competition videos">
-                        <p>🎬 Competition Videos</p>
-                        <p style="font-size: 0.95em; color: #444;">Click to watch our MASTERPIECE runs</p>
-                        <span class="cta">View now →</span>
-                    </a>
+                <div>
+                    <h2 id="season-videos">Season Videos</h2>
+                    <p>Highlights from our inaugural 2023-2024 MASTERPIECE season:</p>
                 </div>
+                <a href="masterpiece-competition-videos.html" class="watch-link" aria-label="Open MASTERPIECE competition videos">
+                    <p>🎬 Competition Videos</p>
+                    <p style="font-size: 0.95em; color: #444;">Click to watch our MASTERPIECE runs</p>
+                    <span class="cta">View now →</span>
+                </a>
             </div>
         </section>
 

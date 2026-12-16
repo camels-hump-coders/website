@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026-2027 Season - Camels Hump Coders</title>
-    <meta name="description" content="Camels Hump Coders 2026-2027 BioBuzz FIRST Tech Chalange season page.">
-    <link rel="stylesheet" href="styles.css?v=21986052f540">
+    <meta name="description" content="Follow FTC Team 36682 through our first FIRST Tech Challenge season. See our BioBuzz scrimmage results, explore our robot simulator, and watch the season videos.">
+    <style>@media (min-width: 901px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="styles.css?v=1d094e842df8">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Bungee&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
+    <link rel="stylesheet" href="motion.css?v=cbb1a44cf184">
     <script src="scripts.js?v=040e7a68858a" defer></script>
+    <script src="motion.js?v=e2699919c3d1" defer></script>
     <style>
         .season-header {
             background: linear-gradient(135deg, #f7ec9d 0%, #fff8cf 54%, #f4d45e 100%);
@@ -613,22 +616,117 @@
             overflow: hidden;
         }
 
-        .ftc-focus-grid {
+        .season-results {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 1rem;
-            margin-top: 1.5rem;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 2.5rem clamp(2rem, 5vw, 5rem);
+            margin-top: 2rem;
+            color: var(--mast-ink);
         }
 
-        .ftc-focus-card {
-            background: #ffffff;
-            border: 1px solid #e2d26a;
-            border-radius: 8px;
-            padding: 1.25rem;
+        .season-results h3 {
+            font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+            line-height: 1.2;
+            margin-bottom: .4rem;
         }
 
-        .ftc-focus-card h3 {
-            margin-bottom: 0.5rem;
+        .season-results a {
+            color: inherit;
+            font-weight: 750;
+            text-underline-offset: .2em;
+            text-decoration-color: #aa8a00;
+        }
+
+        .season-results a:is(:hover, :focus-visible) {
+            text-decoration-color: currentColor;
+        }
+
+        .event-info {
+            font-size: .95rem;
+            color: #575340;
+        }
+
+        .event-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 1.25rem 0;
+            padding: 1.2rem 0;
+            background: var(--mast-bg);
+            border-radius: .75rem;
+            text-align: center;
+        }
+
+        .event-stats div {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            justify-items: center;
+            gap: .35rem;
+            padding: 0 .3rem;
+            font: 700 clamp(.78rem, 1.2vw, .94rem)/1.25 var(--sans);
+            text-wrap: balance;
+        }
+
+        .event-stats div + div { border-left: 1px solid #1113; }
+        .event-stats dd { grid-row: 1; font: 400 clamp(1.8rem, 4vw, 2.75rem)/1.2 var(--display); }
+        .event-stats small { font: 750 .86rem var(--sans); }
+
+        @media (max-width: 455px), (min-width: 761px) and (max-width: 845px) {
+            .event-stats dt { max-width: 11ch; }
+        }
+
+        .match-log {
+            border-block: 1px solid var(--pencil);
+        }
+
+        .match-log summary {
+            cursor: pointer;
+            padding: .85rem 0;
+            font-weight: 750;
+        }
+
+        .match-log table {
+            width: 100%;
+            text-align: left;
+            border-collapse: collapse;
+            font-size: clamp(.82rem, 1.5vw, .95rem);
+        }
+
+        .match-log :is(th, td) {
+            border-top: 1px solid var(--pencil);
+            padding: .45rem .2rem;
+        }
+
+        .match-log th { white-space: nowrap; }
+
+        .match-log td:last-child, .match-log thead th:last-child {
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .match-log p { padding-block: .75rem; }
+
+        .simulator-link {
+            display: block;
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            border-radius: .75rem;
+            box-shadow: 0 5px 0 var(--mast-bg);
+        }
+
+        .simulator-link img { display: block; width: 100%; height: auto; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .entered .event-stats div { animation: rise .4s .1s var(--ease) backwards; }
+            .entered .event-stats div:nth-child(2) { animation-delay: .18s; }
+            .entered .event-stats div:nth-child(3) { animation-delay: .26s; }
+            .match-log[open] table { animation: rise .3s var(--ease); }
+            .simulator-link img { transition: scale .5s var(--ease); }
+            .simulator-link:is(:hover, :focus-visible) img { scale: 1.055; }
+        }
+
+        @media (max-width: 760px) {
+            .season-results { grid-template-columns: minmax(0, 1fr); }
         }
 
         @media (max-width: 640px) {
@@ -683,7 +781,7 @@
         }
     </style>
 </head>
-<body class="season-theme season-theme--ftc">
+<body class="season-page season-theme season-theme--ftc">
     <header>
         <div class="header-container">
             <div class="branding">
@@ -693,7 +791,7 @@
                         <span>Camels Hump Coders</span>
                         <span class="team-number">Team 36682</span>
                     </h1>
-                    <p class="tagline">FIRST&reg; Tech Chalange Team from Huntington, Vermont</p>
+                    <p class="tagline">FIRST&reg; Tech Challenge Team from Huntington, Vermont</p>
                 </div>
             </div>
         </div>
@@ -716,6 +814,7 @@
                     </ul>
                 </li>
                 <li><a href="coders.html">Coders</a></li>
+                <li><a href="follow-us.html">Follow Us</a></li>
                 <li><a href="donate.html">Donate</a></li>
             </ul>
         </nav>
@@ -799,51 +898,162 @@
                     <source media="(prefers-reduced-motion: reduce)" srcset="assets/biobuzz-still.webp">
                     <img src="assets/biobuzz-mark.webp" width="440" height="440" alt="BioBuzz moving logo">
                 </picture>
-                <p style="font-size: 1.2rem;">A new chapter in FIRST&reg; Tech Chalange</p>
+                <p style="font-size: 1.2rem;">Our first season in FIRST&reg; Tech Challenge</p>
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section season-story">
             <div class="container">
-                <h2>Season Theme: BioBuzz</h2>
-                <p>The 2026-2027 BioBuzz season is themed around biodiversity and the natural world. The season challenge envolves colecting and shooting pollen. (3 inch balls) and Nectar (slightly bigger balls) they are shot into a teeter-totter style mechanism. There are also flowers set around the field that can be minipulated. For more info go tp the video section.</p>
-            </div>
-        </section>
-
-        <section class="content-section" aria-labelledby="season-videos">
-            <div class="container">
-                <h2 id="season-videos">Season Videos</h2>
-                <p>Explore the BioBuzz game animation, field walkthrough, and starter robots.</p>
-                <a class="presentation-link" href="biobuzz-season-videos.html">Watch Season Videos</a>
-            </div>
-        </section>
-
-        <section class="content-section highlight">
-            <div class="container">
-                <h2>What We Are Working On</h2>
-                <div class="ftc-focus-grid">
-                    <div class="ftc-focus-card">
-                        <h3>Robot Build</h3>
-                        <p>Learning FTC-scale robot parts, drivetrain choices, wiring, and mechanisms that can handle a competition field.</p>
-                    </div>
-                    <div class="ftc-focus-card">
-                        <h3>Code</h3>
-                        <p>Building reliable driver controls, autonomous routines, sensors, and documentation for repeatable robot performance.</p>
-                    </div>
-                    <div class="ftc-focus-card">
-                        <h3>Team Systems</h3>
-                        <p>Organizing engineering notebooks, scouting, outreach, judging materials, and team roles for the new program.</p>
-                    </div>
+                <div class="story-copy">
+                    <h2><span>Season Theme:</span> BioBuzz</h2>
+                    <p>BioBuzz is all about biodiversity. Robots collect pollen (three-inch balls) and nectar (slightly larger balls) and shoot them into a hive that tips like a seesaw. They can also interact with flowers on the field. Watch the season videos to see how the game works.</p>
+                </div>
+                <div class="season-print">
+                    <svg viewBox="0 0 480 310" role="img" aria-label="A bumblebee flies from one wildflower to another in the hills below Camel’s Hump." xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+                        <defs>
+                            <g id="bloom">
+                                <path d="M0 22v126" stroke="#254c39" stroke-width="7"/>
+                                <path fill="#366839" d="M0 86q-55 1-57-43 44 0 57 43M1 109q8-44 51-47-4 40-51 47"/>
+                                <g stroke="#503b20" stroke-width="3" fill="currentColor">
+                                    <ellipse cy="-27" ry="22" rx="15"/>
+                                    <ellipse cy="-27" ry="22" rx="15" transform="rotate(60)"/>
+                                    <ellipse cy="-27" ry="22" rx="15" transform="rotate(120)"/>
+                                    <ellipse cy="-27" ry="22" rx="15" transform="rotate(180)"/>
+                                    <ellipse cy="-27" ry="22" rx="15" transform="rotate(240)"/>
+                                    <ellipse cy="-27" ry="22" rx="15" transform="rotate(300)"/>
+                                    <circle r="20" fill="#fbae2e"/>
+                                </g>
+                                <g fill="#603e25"><circle cy="-7" r="3"/><circle cx="7" cy="4" r="3"/><circle cx="-7" cy="4" r="3"/></g>
+                            </g>
+                        </defs>
+                        <path fill="#ffeb91" d="M0 0h480v310H0z"/>
+                        <circle cx="96" cy="92" r="61" fill="#ffbc2f"/>
+                        <path fill="#fff8d4" d="M0 64h42q11-21 26-6 20-10 29 6h33l-16 6H0m292-30h72q17-18 26-11 20-14 42 11h48v8H278Z"/>
+                        <path fill="#aab460" d="M0 173l43-21 72 21 98-31 50 9 104-38 34 15 79-17v199H0"/>
+                        <path fill="#6e944f" d="M0 179l58-15 39-33 40 13 28-30 23-4 18-19 13 9 18 38 73 38 95-13 75-26v173H0"/>
+                        <path fill="#35664a" d="M0 166q94-11 204 44 54-23 124-12l48-24 104-14v150H0"/>
+                        <path fill="#8eaa39" d="M0 250q149-68 297-18l126 78H0Z"/>
+                        <path fill="#2d5031" d="M0 266q131 38 273-10t207-41v95H0"/>
+                        <g fill="#f8d667">
+                            <circle cx="186" cy="265" r="4"/><circle cx="217" cy="243" r="5"/><circle cx="38" cy="211" r="4"/>
+                            <circle cx="142" cy="230" r="3"/><circle cx="165" cy="243" r="4"/><circle cx="35" cy="245" r="4"/>
+                            <circle cx="199" cy="234" r="3"/><circle cx="403" cy="265" r="5"/><circle cx="286" cy="242" r="4"/>
+                        </g>
+                        <path class="bee-trail" d="M81 167C96 84 195 182 201 165S145 100 142 157Q139 217 248 134" fill="none" stroke="#282818" stroke-width="3.5" stroke-dasharray="7 10"/>
+                        <use href="#bloom" transform="translate(89 205) rotate(-14) scale(.93)" color="#fff6d6"/>
+                        <use href="#bloom" transform="translate(426 203) rotate(18) scale(.84)" color="#ffc133"/>
+                        <use href="#bloom" transform="translate(238 287) rotate(15) scale(.63)" color="#f88757"/>
+                        <use class="big-flower" href="#bloom" transform="translate(355 211) rotate(-14) scale(1.11)" color="#fff6d6"/>
+                        <g class="forager" stroke="#282818" stroke-width="4.5">
+                            <g transform="translate(293 111) rotate(19)">
+                                <g class="wings" fill="#fffbe6">
+                                    <path d="M4-14C-54-45-18-80 1-49Q6-40 4-14Z"/>
+                                    <path d="M3-15c-55 0-69-32-45-38q21-2 45 38z"/>
+                                    <path d="M-33-42l16 13" stroke="#e7c06d" stroke-width="3"/>
+                                </g>
+                                <path fill="#282818" d="M-31-7l-19 6 19 7z"/>
+                                <ellipse rx="37" ry="25" fill="#ffbf1d"/>
+                                <path d="M-20-20q-12 17 0 40m21-43q-12 19 0 46" stroke-width="10" fill="none"/>
+                                <path d="M31-19q-4-16-13-15m21 16q2-16 11-17" fill="none"/>
+                                <circle cx="28" cy="-2" r="21" fill="#282818"/>
+                                <circle cx="35" cy="-5" r="3.4" fill="white" stroke="none"/>
+                                <path d="M-12 26l-4 6m20-6v6m17-11 5 6"/>
+                            </g>
+                        </g>
+                    </svg>
                 </div>
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section highlight" id="season-highlights" aria-labelledby="highlights-title">
             <div class="container">
-                <h2>Robot Design &amp; Game</h2>
-                <p>As we prepare for FTC, our focus for this year is to create a robot that can drive. We will try to add game-specific details once the season challenge is released.</p>
-                <ul>
-                    <p>Our Goals for the year</p>
+                <h2 id="highlights-title">Season Highlights</h2>
+                <div class="season-results">
+                    <article>
+                        <h3>Sleigh the Field Scrimmage</h3>
+                        <p class="event-info"><time datetime="2026-12-12">December 12, 2026</time> · Hinesburg, Vermont</p>
+                        <dl class="event-stats">
+                            <div><dt>Qualifying rank</dt><dd>2nd <small>of 12</small></dd></div>
+                            <div><dt>Qualifying record</dt><dd>4–1</dd></div>
+                            <div><dt>Top alliance score</dt><dd>97</dd></div>
+                        </dl>
+                        <p>We teamed up with the Feral Gnomes for a <strong>97–21 win</strong> in Match 12. Our 97 points were the most any alliance scored in qualifying.</p>
+                        <p>We captained the No. 2 alliance in the playoffs. With our partners from Rice Memorial High School, we won our opening match <strong>66–28</strong>.</p>
+                        <details class="match-log">
+                            <summary>All eight matches</summary>
+                            <table>
+                                <caption class="sr-only">Sleigh the Field results with our alliance’s score first</caption>
+                                <thead>
+                                    <tr><th scope="col">Match</th><th scope="col">Our partner</th><th scope="col">Result</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row">Qual. 2</th><td>Lancer Robotics</td><td>Win 48–23</td></tr>
+                                    <tr><th scope="row">Qual. 4</th><td>RoboHawks</td><td>Win 60–5</td></tr>
+                                    <tr><th scope="row">Qual. 7</th><td>Ctrl+Alt+Defeat</td><td>Loss 57–79</td></tr>
+                                    <tr><th scope="row">Qual. 12</th><td>Feral Gnomes</td><td>Win 97–21</td></tr>
+                                    <tr><th scope="row">Qual. 14</th><td>Lamoille Robotics</td><td>Win 79–50</td></tr>
+                                    <tr><th scope="row">Playoff 4</th><td>Rice Memorial High School</td><td>Win 66–28</td></tr>
+                                    <tr><th scope="row">Playoff 7</th><td>Rice Memorial High School</td><td>Loss 55–68</td></tr>
+                                    <tr><th scope="row">Playoff 9</th><td>Rice Memorial High School</td><td>Loss 48–67</td></tr>
+                                </tbody>
+                            </table>
+                            <p>See the <a href="https://ftc-events.firstinspires.org/2026/USVTHIQ/rankings">FIRST rankings</a>,
+                                <a href="https://ftc-events.firstinspires.org/2026/USVTHIQ/qualifications">qualifying matches</a> and
+                                <a href="https://ftc-events.firstinspires.org/2026/USVTHIQ/playoffs">playoff bracket</a>.</p>
+                        </details>
+                    </article>
+                    <article id="robot-simulator">
+                        <a class="simulator-link" href="https://digital-twin.camelshumpcoders.org/">
+                            <img src="assets/biobuzz-simulator.jpg" width="1080" height="645" loading="lazy" alt="Open the BioBuzz simulator and try aiming a shot at the blue hive">
+                        </a>
+                        <h3>Our BioBuzz robot simulator</h3>
+                        <p>We built a 3D version of the field with our mentors and <a href="https://github.com/camels-hump-coders/biobuzz-digital-twin">shared the code</a> with other teams. You can practice driving and scoring in a browser or run the simulator locally to test your own Java robot code.</p>
+                        <a href="https://digital-twin.camelshumpcoders.org/">Try the robot simulator <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section video-feature" aria-labelledby="season-videos">
+            <div class="container">
+                <div>
+                    <h2 id="season-videos">Season Videos</h2>
+                    <p>Explore the BioBuzz game animation, field walkthrough, and starter robots.</p>
+                </div>
+                <a class="watch-link" href="biobuzz-season-videos.html">Watch Season Videos</a>
+            </div>
+        </section>
+
+        <section class="content-section season-breakdown highlight">
+            <div class="container">
+                <div class="breakdown-title">
+                    <h2>What We Are Working On</h2>
+                </div>
+                <div class="breakdown-list">
+                    <details open>
+                        <summary>Robot Build</summary>
+                        <p>Learning FTC-scale robot parts, drivetrain choices, wiring, and mechanisms that can handle a competition field.</p>
+                    </details>
+                    <details>
+                        <summary>Code</summary>
+                        <p>Building reliable driver controls, autonomous routines, sensors, and documentation for repeatable robot performance.</p>
+                    </details>
+                    <details>
+                        <summary>Team Systems</summary>
+                        <p>Organizing engineering notebooks, scouting, outreach, judging materials, and team roles for the new program.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section robot-route">
+            <div class="container">
+                <div class="mission-intro">
+                    <h2>Robot Design &amp; Game</h2>
+                    <p>Our first goal was to get our FTC robot moving. By December, we’d played eight matches with it at CVU High School in Hinesburg.</p>
+                    <p>Our goals at kickoff</p>
+                </div>
+                <ul class="mission-list">
                     <li>Get the robot to drive</li>
                     <li>Learn about FTC</li>
                     <li>Driver practice routines and autonomous code experiments</li>
@@ -853,17 +1063,11 @@
 
         <section class="content-section highlight">
             <div class="container">
-                <h2>Season Highlights</h2>
-                <p>This section will be updated with build milestones, outreach events, competition results, awards, and photos from the 2026-2027 season.</p>
-            </div>
-        </section>
-
-        <section class="content-section">
-            <div class="container">
                 <h2>About FTC</h2>
-                <p>Learn more about the program we are moving into this season.</p>
+                <p>Learn more about FIRST&reg; Tech Challenge and follow Team 36682 throughout our rookie season.</p>
                 <div class="media-links" style="margin-top: 1rem;">
-                    <a href="https://www.firstinspires.org/robotics/ftc" class="media-link" target="_blank">About FTC</a>
+                    <a href="https://www.firstinspires.org/robotics/ftc" class="media-link" target="_blank" rel="noopener noreferrer">About FTC</a>
+                    <a href="https://ftc-events.firstinspires.org/2026/team/36682" class="media-link">Our FTC season</a>
                 </div>
             </div>
         </section>
@@ -872,7 +1076,7 @@
     <footer>
         <div class="container">
             <p>Camels Hump Coders</p>
-            <p>A FIRST&reg; Tech Chalange team from Huntington, Vermont</p>
+            <p>A FIRST&reg; Tech Challenge team from Huntington, Vermont</p>
         </div>
     </footer>
 </body>

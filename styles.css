@@ -96,6 +96,11 @@ header:has(.mine-scene) {
         gap: 1.4vw;
         font-size: .92rem;
     }
+
+    /* The excavation page has an extra Activities menu. */
+    header:has(nav > ul > li:nth-child(7)) {
+        padding-inline: 3vw;
+    }
 }
 
 .header-container a, nav a {
@@ -2457,13 +2462,7 @@ body.bio-theme.coders-page .content-section h3 {
     from { opacity: 0; transform: translateY(18px); }
 }
 
-/* On compact screens the content enters directly under the closed menu. */
-@media (min-width: 901px) {
-    @view-transition {
-        navigation: auto;
-    }
-}
-
+/* The HTML opts into desktop transitions before the browser fetches this file. */
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
     .season-links a[aria-current]::after {
         animation: underline .5s .1s var(--ease) backwards;

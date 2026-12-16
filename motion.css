@@ -1,0 +1,689 @@
+/* Touch screens get the same small changes of angle as a pointer hovering over a print. */
+@media (prefers-reduced-motion: no-preference) {
+    @media (hover: none), (pointer: coarse), (max-width: 900px) {
+        .home .team-snapshot {
+            transform: rotate(calc(-3deg + var(--turn, 0) * 5deg)) scale(calc(1 + var(--turn, 0) * .02));
+            transition: none;
+        }
+
+        .snapshots, .photo-sheet, .moments-window, .season-page .season-gallery .gallery-window {
+            rotate: calc(-1.5deg + var(--turn, 0) * 3deg);
+        }
+
+        .photo-sheet:nth-child(even) {
+            rotate: calc(1.5deg - var(--turn, 0) * 3deg);
+        }
+    }
+}
+
+/* Season stories use the existing masthead ink and paper colors. */
+.season-page {
+    --tape: color-mix(in srgb, var(--mast-bg) 55%, white);
+    --pencil: color-mix(in srgb, var(--mast-bg) 16%, #ddd);
+    --wash: color-mix(in srgb, var(--mast-bg) 9%, #fff);
+}
+
+.season-page .content-section {
+    margin: 0;
+    border-bottom: 1px solid var(--pencil);
+}
+
+body.season-page .content-section.highlight {
+    background: var(--wash);
+}
+
+.season-page .content-section p {
+    text-wrap: pretty;
+}
+
+.season-page .content-section :is(p, ul):last-child {
+    margin-bottom: 0;
+}
+
+.season-page .team-info {
+    margin: 0 auto;
+    padding: 0;
+    max-width: 80ch;
+}
+
+.season-page .content-section ul:not(.mission-list) {
+    padding-left: 1.25rem;
+    margin-left: auto;
+}
+
+.season-page .art-feature {
+    background: var(--mast-bg);
+    color: var(--mast-ink);
+    padding: 1.35rem 1rem;
+    box-shadow: 0 5px 0 var(--tape);
+}
+
+.season-page .art-feature h3 {
+    margin-bottom: .5rem;
+    line-height: 1.35;
+    font-size: clamp(1rem, 1.5vw, 1.28rem);
+}
+
+.season-page .feature {
+    border-left-color: var(--mast-bg);
+    background: var(--wash);
+}
+
+.season-page .presentation-grid .resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.season-page .presentation-grid .presentation-link {
+    margin: auto 0 0;
+    font-size: 1rem;
+}
+
+.season-page .presentation-grid p {
+    margin-block: .7rem 1.2rem;
+}
+
+body.season-page .media-link,
+body.season-page .content-section .presentation-link {
+    border: 1px solid var(--pencil);
+    border-radius: .65rem;
+    padding: .7rem 1rem;
+    min-height: 44px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+body.season-page .media-link:is(:hover, :focus-visible),
+body.season-page .content-section .presentation-link:is(:hover, :focus-visible) {
+    background: var(--mast-bg);
+    color: var(--mast-ink);
+}
+
+.season-page .stats-counter__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-inline: auto;
+    max-width: 48rem;
+}
+
+.season-page .stats-counter__item {
+    box-shadow: 0 5px 0 var(--tape);
+    border-color: var(--pencil);
+}
+
+.season-page .stats-counter__number {
+    font: 400 clamp(1.85rem, 5vw, 2.85rem)/1.3 var(--display);
+    color: var(--mast-bg);
+    text-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .season-page .stats-counter__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .9rem .65rem;
+    }
+
+    .season-page .stats-counter__item {
+        padding: .9rem .4rem;
+    }
+
+    .season-page .stats-counter__suffix {
+        font-size: .77rem;
+    }
+
+    .season-page .art-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem .8rem;
+    }
+
+    .season-page .art-feature {
+        padding: 1rem .5rem;
+        font-size: .9rem;
+    }
+}
+
+.season-page :is(.season-story, .season-breakdown, .robot-route, .video-feature) .container {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 2rem clamp(2.25rem, 6vw, 6rem);
+    align-items: center;
+}
+
+.season-page :is(.season-story, .season-breakdown, .robot-route, .video-feature) h2 {
+    font: 400 clamp(2.2rem, 3.75vw, 3.5rem)/1.13 var(--display);
+    text-transform: uppercase;
+    text-wrap: balance;
+    text-align: left;
+    margin-bottom: 1.2rem;
+}
+
+.season-page :is(.mission-intro, .breakdown-title) h2::after {
+    content: "";
+    display: block;
+    width: 5rem;
+    height: .18em;
+    background: var(--mast-bg);
+    transform: rotate(-2deg);
+    margin-top: .35em;
+    transform-origin: left;
+}
+
+/* A taped print alongside the text, like the team photo on the homepage. */
+.season-page .season-story .container {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    padding-block: .85rem;
+}
+
+.season-page .season-story h2 {
+    font-size: clamp(2.6rem, 5.4vw, 5rem);
+}
+
+.season-story h2 span {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    font: 800 .85rem/1.4 var(--sans);
+    letter-spacing: .16em;
+    margin-bottom: 1rem;
+}
+
+.season-story h2 span::before {
+    content: "";
+    width: 2.5rem;
+    height: .25rem;
+    background: var(--mast-bg);
+}
+
+.season-story p {
+    font-size: clamp(1rem, 1.37vw, 1.14rem);
+}
+
+.season-print, .season-gallery .gallery-window {
+    padding: clamp(.45rem, .86vw, .8rem);
+    border-radius: 2px;
+    position: relative;
+    background: white;
+    box-shadow: 0 9px 28px #23231c24, 0 1px 4px #23231c1a;
+}
+
+.season-print {
+    grid-row: 1;
+    rotate: -3deg;
+}
+
+.season-print::before {
+    content: "";
+    position: absolute;
+    top: -.84rem;
+    left: 33%;
+    width: 31%;
+    height: clamp(1.5rem, 3vw, 2.2rem);
+    background: var(--tape);
+    opacity: .85;
+    rotate: 6deg;
+    clip-path: polygon(0 0,100% 0,98% 26%,100% 42%,98% 67%,100% 100%,0 100%,2% 82%,0 50%,2% 35%);
+}
+
+.season-print svg {
+    width: 100%;
+    display: block;
+    overflow: hidden;
+}
+
+.replay-scene {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #fff;
+    touch-action: manipulation;
+}
+
+.replay-scene::before {
+    content: "";
+    position: absolute;
+    right: -.5rem;
+    bottom: -.55rem;
+    width: 3rem;
+    height: 3rem;
+    background: #171916 center / 53% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5v6h6M3.5 11a8.5 8.5 0 1 1 1.6 6' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+    border-radius: 50%;
+    box-shadow: 0 3px 8px #0003;
+    transition: rotate .42s var(--ease);
+}
+
+.replay-scene:is(:hover, :focus-visible)::before {
+    rotate: -45deg;
+}
+
+.season-page .season-gallery {
+    max-width: 49rem;
+    margin: 2.25rem auto 0;
+}
+
+.season-gallery .gallery-window {
+    rotate: -1deg;
+}
+
+.season-gallery .gallery-controls {
+    margin-top: 1.5rem;
+}
+
+.season-page .season-gallery .gallery-controls button {
+    background: var(--mast-bg);
+    color: var(--mast-ink);
+    border-radius: .65rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .replay-scene { display: block; }
+
+    @media (hover: hover) and (min-width: 901px) {
+        .season-print, .season-gallery .gallery-window, .art-feature {
+            transition: rotate .55s var(--ease), scale .55s var(--ease);
+        }
+        .season-print:is(:hover, :focus-within), .season-gallery .gallery-window:hover, .art-feature:hover {
+            rotate: 1deg;
+            scale: 1.025;
+        }
+    }
+
+    @media (hover: none), (pointer: coarse), (max-width: 900px) {
+        .season-print {
+            rotate: calc(-4deg + var(--turn, 0) * 6deg);
+        }
+
+        .art-feature {
+            rotate: calc(-2deg + var(--turn, 0) * 3deg);
+        }
+    }
+}
+
+/* Short sections of the original competition notes can be opened independently. */
+.season-page .season-breakdown .container {
+    align-items: start;
+}
+
+.season-breakdown .media-links {
+    grid-column: 1 / -1;
+}
+
+.breakdown-list {
+    counter-reset: item;
+    border-bottom: 1px solid var(--pencil);
+}
+
+.breakdown-list details {
+    counter-increment: item;
+    border-top: 1px solid var(--pencil);
+}
+
+.breakdown-list summary {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    list-style: none;
+    padding: 1.2rem 0;
+    line-height: 1.25;
+    font-size: clamp(1.08rem, 1.55vw, 1.35rem);
+    font-weight: 750;
+    cursor: pointer;
+    color: #161616;
+}
+
+.breakdown-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.breakdown-list summary::before {
+    content: counter(item, decimal-leading-zero);
+    color: #666;
+    font: 700 .82rem var(--sans);
+    letter-spacing: .07em;
+}
+
+.breakdown-list summary::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.25rem;
+    height: 2.25rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    background: var(--mast-bg);
+    color: var(--mast-ink);
+    border-radius: 50%;
+    margin-left: auto;
+}
+
+.breakdown-list details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.breakdown-list details[open] {
+    padding-bottom: 1.4rem;
+}
+
+.breakdown-list details > ul {
+    margin: 0;
+    padding-left: 1.4rem;
+}
+
+.breakdown-list li::marker {
+    color: color-mix(in srgb, var(--mast-bg) 55%, black);
+}
+
+.breakdown-list summary:focus-visible {
+    outline-offset: 4px;
+}
+
+/* The little robot follows the reader down the mission list. */
+.robot-route .container > ul.mission-list {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    margin: 0;
+    --track: 4.6rem;
+}
+
+.mission-list::before {
+    content: "";
+    position: absolute;
+    inset: 2rem auto 2rem calc(var(--track) / 2 - 1px);
+    border-left: 2px dashed var(--pencil);
+}
+
+.mission-list li {
+    position: relative;
+    margin: 0;
+    padding: 1.1rem .8rem 1.1rem calc(var(--track) + .5rem);
+    display: flex;
+    align-items: center;
+    min-height: 4.6rem;
+    border-radius: .9rem;
+}
+
+.mission-list li::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--track) / 2);
+    translate: -50% 0;
+    width: .55rem;
+    height: .55rem;
+    border: 2px solid #23221d;
+    border-radius: 50%;
+    background: var(--mast-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .entered :is(.breakdown-title, .mission-intro) h2::after {
+        animation: draw-line .7s .18s var(--ease) backwards;
+    }
+
+    .breakdown-list summary::after, .mission-list li {
+        transition: transform .35s var(--ease), background-color .35s;
+    }
+
+    .breakdown-list summary:is(:hover, :focus-visible)::after {
+        background-color: #1b1c19;
+        color: white;
+    }
+
+    .breakdown-list details[open] > :is(p, ul) {
+        animation: rise .34s var(--ease);
+    }
+
+    .mission-list li.is-current {
+        background-color: color-mix(in srgb, var(--mast-bg) 14%, transparent);
+    }
+
+    .mission-list:has(.is-current)::after {
+        content: "";
+        position: absolute;
+        left: calc(var(--track) / 2);
+        top: 0;
+        translate: -50% -50%;
+        width: 3.15rem;
+        height: 3.3rem;
+        background: center / contain no-repeat url("assets/mission-robot.svg");
+        transform: translateY(var(--robot-y));
+        transition: transform .46s cubic-bezier(.24, .8, .28, 1.14);
+        pointer-events: none;
+    }
+}
+
+@keyframes draw-line {
+    from { scale: 0 1; }
+}
+
+/* Each illustration plays once on arrival and can be replayed. */
+@media (prefers-reduced-motion: no-preference) {
+    .playing .survey-boat { animation: bob 2s ease-in-out 2; }
+    .playing .echo { animation: sonar 1.45s ease-out 2; }
+    .playing .echo:nth-child(2) { animation-delay: .26s; }
+    .playing .echo:nth-child(3) { animation-delay: .52s; }
+    .playing .glint {
+        transform-origin: 230px 235px;
+        animation: twinkle 1.45s .8s ease-in-out 2 backwards;
+    }
+
+    .playing .ice { animation: bob 4s ease-in-out; }
+    .playing .dive { animation: explore 4.4s var(--ease); }
+    .playing .sub-bubbles { animation: bubbles 1.5s linear 3; }
+    .playing .shoal { animation: swim 4.5s ease-out; }
+
+    .playing .shuttle { animation: weave 1.4s ease-in-out 3; }
+    .playing .yarn {
+        transform-origin: 391px 208px;
+        animation: thread 1.4s ease-in-out 3;
+    }
+    .playing .weft {
+        transform-origin: 102px 147px;
+        animation: draw-line 2.9s ease-out;
+    }
+    .playing .forager {
+        transform-origin: 293px 111px;
+        animation: visit 4s ease-in-out;
+    }
+    .playing .wings {
+        transform-origin: 3px -16px;
+        animation: flutter .12s ease-in-out 32 alternate;
+    }
+    .playing .big-flower {
+        transform-origin: bottom center;
+        transform-box: fill-box;
+        animation: sway 1.4s 2.5s ease-in-out;
+    }
+    .playing .bee-trail { animation: follow 4s linear; }
+}
+
+@keyframes weave {
+    25% { translate: 73px 0; }
+    75% { translate: -73px 0; }
+}
+
+@keyframes thread {
+    25% { scale: .52 1; }
+    75% { scale: 1.48 1; }
+}
+
+@keyframes visit {
+    0% { translate: -212px 41px; rotate: -38deg; }
+    35% { translate: -144px -15px; rotate: -10deg; }
+    54% { translate: -97px 49px; rotate: 14deg; }
+    68% { translate: -50px -10px; rotate: -23deg; }
+    88% { translate: 11px 25px; rotate: 17deg; }
+}
+
+@keyframes follow {
+    to { stroke-dashoffset: -102; }
+}
+
+@keyframes flutter {
+    to { scale: 1 .45; }
+}
+
+@keyframes sway {
+    60% { rotate: 6deg; }
+}
+
+@keyframes bob {
+    50% { translate: 0 4px; }
+}
+
+@keyframes sonar {
+    0%, 100% { opacity: 1; }
+    45%, 75% { opacity: .08; translate: 0 10px; }
+}
+
+@keyframes twinkle {
+    0% { scale: 0; }
+    70% { scale: 1.3; }
+}
+
+@keyframes explore {
+    from { translate: 230px -45px; }
+    45% { translate: -21px 9px; }
+    80% { translate: 0 -9px; }
+}
+
+@keyframes bubbles {
+    from { opacity: .1; translate: -6px 15px; }
+    45% { opacity: 1; }
+    to { opacity: 0; translate: 16px -26px; }
+}
+
+@keyframes swim {
+    from { translate: 38px 19px; }
+    60% { translate: -12px -8px; }
+}
+
+/* A short strip of film frames the video links. */
+body.season-page .content-section.video-feature {
+    background: var(--mast-bg);
+    color: var(--mast-ink);
+    position: relative;
+    padding-block: clamp(2.8rem, 4vw, 4rem);
+}
+
+.video-feature::before, .video-feature::after {
+    content: "";
+    position: absolute;
+    inset: 9px 0 auto;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 26px);
+    opacity: .32;
+}
+
+.video-feature::after {
+    top: auto;
+    bottom: 9px;
+}
+
+.season-page .video-feature .container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+}
+
+.season-page .video-feature h2 {
+    color: inherit !important;
+    margin-bottom: .6rem;
+}
+
+.watch-link {
+    display: block;
+    position: relative;
+    padding: 1.2rem 1.2rem 1.2rem 5.5rem;
+    text-decoration: none;
+    color: #171916;
+    background: white;
+    border-radius: .85rem;
+    box-shadow: 0 4px 0 #0003;
+    font-weight: 800;
+    text-wrap: pretty;
+}
+
+.watch-link::before {
+    content: "";
+    position: absolute;
+    left: 1.15rem;
+    top: 50%;
+    translate: 0 -50%;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #171916 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6Z' fill='white'/%3E%3C/svg%3E") center/75% no-repeat;
+}
+
+.video-feature .watch-link p {
+    margin: 0;
+}
+
+.watch-link p + p {
+    font-weight: 400;
+}
+
+.watch-link .cta {
+    display: inline-block;
+    margin-top: .4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .watch-link, .watch-link .cta {
+        transition: transform .32s var(--ease);
+    }
+    .watch-link:is(:hover, :focus-visible) {
+        transform: rotate(-1.5deg) translateY(-4px);
+    }
+    .watch-link:is(:hover, :focus-visible) .cta {
+        transform: translateX(.4rem);
+    }
+    .video-feature:has(.entered)::before, .video-feature:has(.entered)::after {
+        animation: film 1.9s var(--ease);
+    }
+}
+
+@keyframes film {
+    from { background-position-x: -104px; }
+}
+
+@media (max-width: 760px) {
+    .season-page :is(.season-story, .season-breakdown, .robot-route, .video-feature) .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.4rem;
+    }
+
+    .season-page :is(.mission-intro, .breakdown-title) h2:last-child {
+        margin-bottom: 0;
+    }
+
+    .robot-route .container > ul.mission-list {
+        --track: 3.45rem;
+    }
+
+    .mission-list:has(.is-current)::after {
+        width: 2.6rem;
+    }
+
+    .watch-link {
+        padding-left: 4.9rem;
+    }
+
+    .season-page .season-story .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        padding-block: .25rem;
+    }
+
+    .season-print {
+        width: min(93%, 27rem);
+        margin-inline: auto;
+        grid-row: auto;
+    }
+
+    .season-gallery .gallery-slide img {
+        height: clamp(190px, 64vw, 340px);
+    }
+}

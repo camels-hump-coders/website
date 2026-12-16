@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2025-2026 Season - Camels Hump Coders</title>
-    <link rel="stylesheet" href="styles.css?v=21986052f540">
+    <style>@media (min-width: 901px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="styles.css?v=1d094e842df8">
     <link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Bungee&display=swap" rel="stylesheet">
     <style>
         :root { --mine-slot-duration: 1.1s; }
@@ -132,9 +133,11 @@
     </style>
     <meta name="description" content="Camels Hump Coders 2025-2026 FIRST LEGO League season: UNEARTHED — highlights, project, robot design, and results." />
     <link rel="icon" type="image/png" href="assets/CHC%20favicon.png">
+    <link rel="stylesheet" href="motion.css?v=cbb1a44cf184">
     <script src="scripts.js?v=040e7a68858a" defer></script>
+    <script src="motion.js?v=e2699919c3d1" defer></script>
 </head>
-<body>
+<body class="season-page season-theme--unearthed">
     <header>
         <div class="header-container">
             <div class="branding">
@@ -161,6 +164,7 @@
                     </ul>
                 </li>
                 <li><a href="coders.html">Coders</a></li>
+                <li><a href="follow-us.html">Follow Us</a></li>
                 <li><a href="donate.html">Donate</a></li>
             </ul>
         </nav>
@@ -305,7 +309,7 @@
 
         <section class="content-section highlight">
             <div class="container">
-                <h2>Season Photo Reel</h2>
+                <h2 id="season-photos">Season Photo Reel</h2>
                 <div class="season-gallery">
                     <div class="gallery-window">
                         <div class="gallery-track">
@@ -374,10 +378,64 @@
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section season-story">
             <div class="container">
-                <h2>Season Theme: UNEARTHED</h2>
-                <p>The 2025-2026 FIRST® LEGO® League season invites teams to explore how archaeology and paleontology uncover the stories of our planet. Teams investigate, design, and prototype innovative ways to share discoveries and preserve artifacts for generations to come.</p>
+                <div class="story-copy">
+                    <h2><span>Season Theme:</span> UNEARTHED</h2>
+                    <p>The 2025-2026 FIRST® LEGO® League season invites teams to explore how archaeology and paleontology uncover the stories of our planet. Teams investigate, design, and prototype innovative ways to share discoveries and preserve artifacts for generations to come.</p>
+                </div>
+                <div class="season-print">
+                    <svg viewBox="0 0 480 310" role="img" aria-label="A survey boat uses sonar to find a clay pot on the lakebed." xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+                        <defs>
+                            <path id="pine" d="M0 0l-8 20h4l-9 15h6l-10 17H17L7 35h6L4 20h4Z"/>
+                            <g id="shore">
+                                <use href="#pine"/><use href="#pine" x="16" y="10"/><use href="#pine" x="32" y="-12"/>
+                                <use href="#pine" x="49" y="4"/><use href="#pine" x="67" y="12"/>
+                            </g>
+                        </defs>
+                        <path fill="#ffdfad" d="M0 0h480v310H0z"/>
+                        <circle fill="#f5964a" cx="346" cy="70" r="53"/>
+                        <path fill="#fff4d7" d="M-5 32h48q15-22 37 0h22l42 6H-5M265 50h67q22-24 39 0h39l-30 5h-120"/>
+                        <path d="M0 88l94-56 43 31 32-15 140 60 123-70 48 25v97H0" fill="#ce7553"/>
+                        <path d="M0 73l60 15 30-19 99 51 127-30 71-22 93-51v134H0" fill="#8d513b"/>
+                        <g fill="#473b2f">
+                            <use href="#shore" x="6" y="58"/><use href="#shore" x="72" y="84"/>
+                            <use href="#shore" x="405" y="61"/><use href="#shore" x="345" y="85"/>
+                            <path d="M0 102l156 25 197-13 127-24v62H0"/>
+                        </g>
+                        <path d="M0 126h480v184H0z" fill="#31736e"/>
+                        <path fill="#215453" d="M0 174q145-24 224 2t256-12v146H0"/>
+                        <path fill="#153c3c" d="M0 201q130-15 231 21t249-20v108H0"/>
+                        <path d="M0 127h480M36 137h55m15 0h25m175 7h42m48-6h39M5 150h41" fill="none" stroke="#ffe0a2" stroke-width="3"/>
+                        <path d="M230 131l-95 142h190z" fill="#f8d477" opacity=".14"/>
+                        <g class="survey-boat" stroke="#2a302b" stroke-width="4">
+                            <path d="M144 104h100V85h48v28H144z" fill="#f6ab40"/>
+                            <path d="M181 102V71h63l17 31" fill="#fff8df"/>
+                            <path d="M193 80h14v13h-14zm25 0h20l7 13h-27z" fill="#31736e" stroke-width="3"/>
+                            <path d="M201 69V39m0 14h-17m29 16V55m-40 15h74" fill="none"/>
+                            <path d="M201 42l32 6-32 9z" fill="#ec613e" stroke-width="2"/>
+                            <path d="M126 103h190l-34 25H141z" fill="#ef6241"/>
+                            <path d="M142 111h156" stroke="#ffe9bd" stroke-width="5"/>
+                            <circle cx="165" cy="99" r="10" fill="#f77143"/>
+                            <circle cx="165" cy="99" r="3" fill="#fff2d1" stroke="none"/>
+                        </g>
+                        <g fill="none" stroke="#ffe28d" stroke-width="3">
+                            <path class="echo" d="M206 156q24 15 48 0"/>
+                            <path class="echo" d="M188 179q42 26 84 0"/>
+                            <path class="echo" d="M171 201q59 35 118 0"/>
+                        </g>
+                        <g class="relic" stroke="#202c29" stroke-width="3" fill="#de7045" transform="rotate(12 230 251)">
+                            <path d="M216 241c-30-14-24 14 2 22m26-22c30-14 24 14-2 22" fill="none" stroke="#f5ad69" stroke-width="5"/>
+                            <path d="M217 232h26l-3 10q24 2 1 35h-22q-23-33 1-35Z"/>
+                            <path d="M211 252h38m-36 10h34m-30-30h26" stroke="#ffd489" stroke-width="4"/>
+                        </g>
+                        <path fill="#ac5a3b" d="M0 226l57 10 52 31 59 6 97-5 46-18 64-6 48-27 57-7v100H0Z"/>
+                        <path d="M0 255l80 16 51 21 121-9 36-9 99-5 93-29v70H0" fill="#643f32"/>
+                        <path d="M0 291l55-8 105 18 98-3 148-20 74 10v22H0" fill="#382e2a"/>
+                        <g stroke="#efac6f" stroke-width="4"><path d="M28 244h15m47 20h9m217-6h19m50-12h7m-270 33h24"/></g>
+                        <g class="glint" fill="#ffe18c"><path d="M266 222l4 13 11 3-11 3-4 12-4-12-11-3 11-3zM192 211l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+                    </svg>
+                </div>
             </div>
         </section>
 
@@ -388,17 +446,16 @@
                 <div class="presentations">
                     <a class="presentation-link" href="2025-2026-innovation-project.html" aria-label="View our innovation project work">View our work</a>
                 </div>
-                <ul>
-                
-                </ul>
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section robot-route">
             <div class="container">
-                <h2>Robot Design & Game</h2>
-                <p>Our robot focuses on reliable attachments and consistent navigation to complete UNEARTHED missions. We prioritize simple, sturdy mechanisms and clear coding patterns for repeatable runs.</p>
-                <ul>
+                <div class="mission-intro">
+                    <h2>Robot Design & Game</h2>
+                    <p>Our robot focuses on reliable attachments and consistent navigation to complete UNEARTHED missions. We prioritize simple, sturdy mechanisms and clear coding patterns for repeatable runs.</p>
+                </div>
+                <ul class="mission-list">
                     <li>Modular attachments for quick swaps (However later in the season we changed our approach)</li>
                     <li>gyro-based navigation</li>
                     <li>Documented runs and checklists for consistency</li>
@@ -406,45 +463,53 @@
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="content-section video-feature">
             <div class="container">
-                <h2 id="season-videos">Season Videos</h2>
-                <p>Watch the informational videos for the UNEARTHED season:</p>
-                <div class="video-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
-                    <a href="unearthed-competition-videos.html" class="tile-button" role="button" aria-label="Open UNEARTHED competition videos">
-                        <p>🎬 Competition Videos</p>
-                        <p style="font-size: 0.95em; color: #444;">Click to watch videos about the UNEARTHED season</p>
-                        <span class="cta">View now →</span>
-                    </a>
+                <div>
+                    <h2 id="season-videos">Season Videos</h2>
+                    <p>Watch the informational videos for the UNEARTHED season:</p>
                 </div>
+                <a href="unearthed-competition-videos.html" class="watch-link" aria-label="Open UNEARTHED competition videos">
+                    <p>🎬 Competition Videos</p>
+                    <p style="font-size: 0.95em; color: #444;">Click to watch videos about the UNEARTHED season</p>
+                    <span class="cta">View now →</span>
+                </a>
             </div>
         </section>
 
-        <section class="content-section highlight">
+        <section class="content-section season-breakdown highlight">
             <div class="container">
-                <h2>Competition Highlights</h2>
-                <div class="team-info">
+                <div class="breakdown-title">
+                    <h2>Competition Highlights</h2>
                     <h3 class="major-achievements">🏆 Major Achievements</h3>
-                    <h3>Season milestones</h3>
-                    <ul>
-                        <li>December 14, 2025: We had our first qualifying competition, and progressed to states.</li>
-                        <li>January 17, 2026: We participated in the Vermont state competition hosted by Global Foundries.</li>
-                        <li>April 29 - May 2, 2026: We participated at the FIRST World Championship in Houston, Texas.</li>
-                    </ul>
-                    <h3>Competition results</h3>
-                    <ul>
-                        <li>At qualifiers, we scored verry well</li>
-                        <li>We achieved 1st place in the Vermont state competition against 32 teams and are progressing to the FLL world championship in Houston Texas.</li>
-                        <li>At the FIRST World Championship, we placed in the top 2/3 of teams from around the globe.</li>
-                    </ul>
-                    <h3>Awards and recognitions</h3>
-                    <ul>
-                        <li>During qualifiers, we achieved the robot performance award for scoring the most points on the board with a total of 270 points out of a possible 545.</li>
-                        <li>During qualifiers, we achieved the robot design award for our robot design with a modular attachment system, gears, and advanced coding.</li>
-                        <li>At states, we achieved the robot performance award for scoring the most points on the board with a total of 380 points out of a possible 545.</li>
-                        <li>At states, we were awarded the Champions award for best in competition against 32 teams and we proceeded to the FIRST world championship in Houston Texas.</li>
-                        <li>While we did not win any award, we gave our best effort and learned a lot from the experience.</li>
-                    </ul>
+                </div>
+                <div class="breakdown-list">
+                    <details open>
+                        <summary>Season milestones</summary>
+                        <ul>
+                            <li>December 14, 2025: We had our first qualifying competition, and progressed to states.</li>
+                            <li>January 17, 2026: We participated in the Vermont state competition hosted by Global Foundries.</li>
+                            <li>April 29 - May 2, 2026: We participated at the FIRST World Championship in Houston, Texas.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Competition results</summary>
+                        <ul>
+                            <li>At qualifiers, we scored verry well</li>
+                            <li>We achieved 1st place in the Vermont state competition against 32 teams and are progressing to the FLL world championship in Houston Texas.</li>
+                            <li>At the FIRST World Championship, we placed in the top 2/3 of teams from around the globe.</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Awards and recognitions</summary>
+                        <ul>
+                            <li>During qualifiers, we achieved the robot performance award for scoring the most points on the board with a total of 270 points out of a possible 545.</li>
+                            <li>During qualifiers, we achieved the robot design award for our robot design with a modular attachment system, gears, and advanced coding.</li>
+                            <li>At states, we achieved the robot performance award for scoring the most points on the board with a total of 380 points out of a possible 545.</li>
+                            <li>At states, we were awarded the Champions award for best in competition against 32 teams and we proceeded to the FIRST world championship in Houston Texas.</li>
+                            <li>While we did not win any award, we gave our best effort and learned a lot from the experience.</li>
+                        </ul>
+                    </details>
                 </div>
             </div>
         </section>
