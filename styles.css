@@ -2019,11 +2019,23 @@ footer .container {
     padding-inline: 3.25rem;
 }
 
-footer p:first-child {
+footer .footer-credit {
+    display: block;
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: .025em;
+    margin-bottom: .15rem;
+}
+
+footer p:first-of-type {
     font: 400 1.5rem/1.4 var(--display);
     text-transform: uppercase;
     letter-spacing: .025em;
     margin-bottom: .3rem;
+}
+
+footer p:last-of-type {
+    text-wrap: balance;
 }
 
 .settings-gear {
@@ -2044,6 +2056,12 @@ footer p:first-child {
 footer .settings-gear {
     position: absolute;
     top: calc(50% - 20px);
+}
+
+@media (max-width: 600px) {
+    footer .container { padding-inline: 1rem; }
+    footer p:last-of-type { font-size: .9rem; }
+    footer .settings-gear { top: 0; }
 }
 
 .settings-gear:hover {
