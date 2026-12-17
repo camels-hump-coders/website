@@ -185,40 +185,6 @@
     margin-bottom: 1em;
 }
 
-.team-snapshot {
-    align-self: start;
-    margin-top: 2.4rem;
-    padding: 12px;
-    background: #fff;
-    border: 1px solid #0001;
-    position: relative;
-    transform: rotate(-3deg);
-    box-shadow: 0 8px 28px #29271e24, 0 2px 3px #29271e18;
-    transition: transform .55s var(--ease);
-}
-
-.team-snapshot::before {
-    content: "";
-    position: absolute;
-    width: 32%;
-    height: 9%;
-    top: -3.5%;
-    left: 35%;
-    transform: rotate(5deg);
-    background: #f5e68dd9;
-    clip-path: polygon(0 0, 100% 0, 98% 24%, 100% 55%, 98% 80%, 99% 100%, 0 100%, 1% 70%, 0 44%, 2% 25%);
-}
-
-.team-snapshot:hover {
-    transform: rotate(0) scale(1.025);
-}
-
-.team-snapshot img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
 .team-story h2 {
     position: relative;
     width: fit-content;
@@ -414,11 +380,6 @@
 }
 
 @media (max-width: 1100px) {
-    .team-snapshot {
-        align-self: center;
-        margin-top: 0;
-    }
-
     .welcome-art {
         mask-image: linear-gradient(95deg, transparent 42%, black 59%),
             linear-gradient(176deg, transparent 70%, black 80%);
@@ -485,12 +446,6 @@
 
     .home-block {
         padding-block: 3.5rem;
-    }
-
-    .team-snapshot {
-        margin: 1rem auto;
-        width: min(94%, 28rem);
-        padding: 8px;
     }
 
     .flight {
